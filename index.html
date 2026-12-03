@@ -7,6 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="author" content="Workneh Zemenu Addis" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Cpath fill='%23ffffff' d='M27 16h10v11h11v10H37v11H27V37H16V27h11z'/%3E%3C/svg%3E" />
   <title>Ethiopia Pediatric Pocket Book (2016) CDS — Expanded</title>
   <style>
     :root {
@@ -28,6 +30,12 @@
     h1 { font-size: 1.15rem; margin: 0 0 4px; color: #0f4c81; }
     .sub { font-size: 0.81rem; color: #4b5563; margin-bottom: 12px; }
     .pill-usage { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .update-banner { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.85rem; }
+    .update-banner.visible { display: flex; }
+    .update-banner-actions { display: flex; gap: 8px; }
+    .update-banner button { padding: 5px 10px; border-radius: 7px; border: none; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .update-btn-primary { background: #0f4c81; color: #fff; }
+    .update-btn-dismiss { background: #e2e8f0; color: #1e293b; }
     .nav-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
     .tab-btn { padding: 7px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
@@ -101,6 +109,14 @@
 </head>
 <body>
   <div class="app">
+    <div id="updateBanner" class="update-banner" role="status" aria-live="polite">
+      <span id="updateBannerText">አዲስ የ Pediatrics Guideline ቨርዥን ተገኝቷል።</span>
+      <div class="update-banner-actions">
+        <button type="button" class="update-btn-primary" onclick="applyGuidelineUpdate()">አሁን አድስ</button>
+        <button type="button" class="update-btn-dismiss" onclick="dismissUpdateBanner()">በኋላ</button>
+      </div>
+    </div>
+
     <div class="top-bar">
       <div>
         <h1>Ethiopia Pediatric Pocket Book (2016) CDS</h1>
@@ -187,7 +203,6 @@
       <div id="mainContent"></div>
     </div>
 
-    <!-- በገጹ ግርጌ (Footer) የሚቀመጥ የባለቤትነት መስመር -->
     <footer id="app-footer" style="text-align:center; padding:16px; font-size:13px; color:#555; border-top:1px solid #e5e7eb; margin-top:24px;">
       <div>&copy; <span id="copyright-year">2026</span> Workneh Zemenu Addis. All rights reserved.</div>
       <div style="margin-top:6px;">
@@ -198,7 +213,6 @@
     </footer>
   </div>
 
-  <!-- About & Copyright Modal -->
   <div id="about-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:16px;">
     <div style="background:#ffffff; color:#0f172a; max-width:540px; width:100%; border-radius:12px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.2); max-height:88vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
@@ -206,9 +220,7 @@
         <button type="button" onclick="closeAboutModal()" aria-label="Close" style="border:none; background:transparent; font-size:20px; cursor:pointer;">&times;</button>
       </div>
 
-      <div id="about-content" style="margin-top:14px; font-size:14px; line-height:1.6;">
-        <!-- በ JavaScript በራሱ ይሞላል -->
-      </div>
+      <div id="about-content" style="margin-top:14px; font-size:14px; line-height:1.6;"></div>
 
       <div style="margin-top:18px; text-align:right; border-top:1px solid #e2e8f0; padding-top:12px;">
         <button type="button" onclick="closeAboutModal()" style="padding:8px 16px; border:none; border-radius:8px; background:#0f172a; color:#ffffff; cursor:pointer;">
@@ -223,6 +235,7 @@
     <button type="button" id="copySelectedBtn">ቅዳ</button>
     <button type="button" class="secondary" id="clearSelectionBtn">አጥፋ</button>
   </div>
+
   <script>
     const RAW_SPECIFIC_DIAGNOSES = [
       {
@@ -1550,7 +1563,7 @@
       }
     ];
 
-    const CURRENT_APP_VERSION = "1.0.1"; // ከ version.json ጋር ተመሳሳይ አድርገው
+    const CURRENT_APP_VERSION = "1.0.1";
 
     const APP_OWNERSHIP = {
       appName: "Pediatrics Treatment Guideline",
@@ -1563,6 +1576,15 @@
       clinicalDisclaimer: "ይህ መተግበሪያ ለፈጣን የክሊኒካል ማጣቀሻ እና ለትምህርት ድጋፍ የተዘጋጀ ነው። የሕክምና ውሳኔ እና የመድኃኒት መጠን (mg/kg dose) ከመስጠትዎ በፊት የታካሚውን ክብደት፣ ዕድሜ፣ ዕለታዊ ኦፊሴላዊ መመሪያ እና የቅርብ ጊዜ የሕክምና ማስረጃዎችን ያረጋግጡ።",
       copyrightNotice: "ይህ መተግበሪያ፣ አቀራረቡ እና የተዋቀረው የይዘት አደረጃጀት የ Workneh Zemenu Addis ንብረት ናቸው። ያለ ፈጣሪው ፈቃድ ሙሉውን ወይም ከፊሉን እንደ ራስ ንብረት መቅዳት፣ መሰረቅ ወይም ማሰራጨት የተከለከለ ነው።"
     };
+
+    function sanitizeUrl(url) {
+      try {
+        const parsed = new URL(String(url || ""), window.location.origin);
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "#";
+      } catch (e) {
+        return "#";
+      }
+    }
 
     function renderOwnershipInfo() {
       const currentYear = new Date().getFullYear();
@@ -1578,10 +1600,12 @@
       const container = document.getElementById("about-content");
       if (!container) return;
 
+      const safeLiveUrl = sanitizeUrl(APP_OWNERSHIP.liveUrl);
+
       container.innerHTML = `
         <p><strong>መተግበሪያ፡</strong> ${escapeHtml(APP_OWNERSHIP.appName)}</p>
         <p><strong>ፈጣሪ እና ባለቤት፡</strong> ${escapeHtml(APP_OWNERSHIP.ownerName)} (${escapeHtml(APP_OWNERSHIP.credentials)})</p>
-        <p><strong>ኦፊሴላዊ ገጽ፡</strong> <a href="${escapeHtml(APP_OWNERSHIP.liveUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(APP_OWNERSHIP.liveUrl)}</a></p>
+        <p><strong>ኦፊሴላዊ ገጽ፡</strong> <a href="${escapeHtml(safeLiveUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(APP_OWNERSHIP.liveUrl)}</a></p>
         <p><strong>የመረጃ ምንጭ (Reference Source)፡</strong> ${escapeHtml(APP_OWNERSHIP.referenceSource)}</p>
         <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
         <p><strong>የባለቤትነት ማስታወሻ (Copyright &copy; ${escapeHtml(yearText)})፡</strong> ${escapeHtml(APP_OWNERSHIP.copyrightNotice)}</p>
@@ -1613,6 +1637,22 @@
       }
     });
 
+    function showUpdateBanner(version) {
+      const banner = document.getElementById("updateBanner");
+      const textEl = document.getElementById("updateBannerText");
+      if (!banner || !textEl) return;
+      textEl.textContent = `አዲስ የ Pediatrics Guideline ቨርዥን (${version}) ተገኝቷል።`;
+      banner.classList.add("visible");
+    }
+
+    function dismissUpdateBanner() {
+      document.getElementById("updateBanner")?.classList.remove("visible");
+    }
+
+    function applyGuidelineUpdate() {
+      window.location.reload();
+    }
+
     async function checkForGuidelineUpdate() {
       try {
         const response = await fetch("./version.json?t=" + Date.now(), {
@@ -1620,14 +1660,8 @@
         });
         if (!response.ok) return;
         const data = await response.json();
-
         if (data.version && data.version !== CURRENT_APP_VERSION) {
-          const shouldReload = confirm(
-            `አዲስ የ Pediatrics Guideline ቨርዥን (${data.version}) ተገኝቷል። አሁን ማደስ ይፈልጋሉ?`
-          );
-          if (shouldReload) {
-            window.location.reload(true);
-          }
+          showUpdateBanner(data.version);
         }
       } catch (e) {
         // Offline ሲሆን በጸጥታ ይዝለል
@@ -1654,7 +1688,12 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function escapeHtml(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
     function escapeRegExp(str) { return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
     function highlightPrefix(text, query) {
@@ -1907,7 +1946,15 @@
     document.getElementById("clearSearchBtn")?.addEventListener("click", () => { document.getElementById("searchInput").value = ""; renderIndexView(); });
     document.getElementById("copySelectedBtn")?.addEventListener("click", () => {
       const items = RAW_SPECIFIC_DIAGNOSES.filter(d => selectedKeys.has(diagKey(d))).map(formatDiagText).join("\n\n---\n\n");
-      if (items) navigator.clipboard?.writeText(items);
+      if (!items) return;
+      const btn = document.getElementById("copySelectedBtn");
+      navigator.clipboard?.writeText(items).then(() => {
+        if (btn) {
+          const prev = btn.textContent;
+          btn.textContent = "ተቀድቷል";
+          setTimeout(() => { btn.textContent = prev; }, 1200);
+        }
+      }).catch(() => {});
     });
     document.getElementById("clearSelectionBtn")?.addEventListener("click", () => { selectedKeys.clear(); renderIndexView(); });
     attachSuggestEvents("cc", "ccSuggest", "cc");
