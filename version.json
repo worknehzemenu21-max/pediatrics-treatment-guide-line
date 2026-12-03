@@ -1,0 +1,6 @@
+{
+  "appName": "Pediatrics Treatment Guideline",
+  "version": "1.0.1",
+  "build": "2026-12-03",
+  "notes": "Updated pediatric dosing notes and offline cache"
+}
