@@ -10,7 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Pedi CDS" />
   <meta name="author" content="Workneh Zemenu Addis" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Cpath fill='%23ffffff' d='M27 16h10v11h11v10H37v11H27V37H16V27h11z'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Ethiopia Pediatric Pocket Book (2016) CDS — Expanded</title>
   <style>
     :root {
@@ -237,10 +238,8 @@
     <button type="button" id="copySelectedBtn">ቅዳ</button>
     <button type="button" class="secondary" id="clearSelectionBtn">አጥፋ</button>
   </div>
-
   <script>
     const RAW_SPECIFIC_DIAGNOSES = [
-      // የመጀመሪያውን ኮድ ያሉትን ሙሉ የመድኃኒት/የበሽታ መረጃዎች እዚህ ባሉበት አስቀምጥ (አልተቀየሩም)
       {
         section: "1.1", name: "TRIAGE: EMERGENCY SIGNS (ABCDO) ASSESSMENT & IMMEDIATE ACTION", page: 12,
         symptoms: ["Emergency (ABCDO): obstructed/absent breathing, severe respiratory distress, central cyanosis, shock (cold hands, cap refill >= 3s, weak/fast pulse), coma, convulsions, severe dehydration with diarrhea, motor deficit, active bleeding, immediate poisoning (<1h) or open fracture"],
@@ -253,9 +252,1318 @@
         surgical: "Stabilize cervical spine (sandbags/collar/log roll) if head/neck trauma suspected; urgent surgical/ENT/thoracic care for trauma, open fracture, or upper airway obstruction.",
         nutrition: "Keep warm; give oral/NG glucose if SAM with hypoglycemia and alert/not lethargic; IV glucose if lethargic/unconscious.",
         nonPharm: "Continuous reassessment during triage/resuscitation; do not perform blind finger sweep in choking; avoid agitation in airway obstruction."
+      },
+      {
+        section: "1.1", name: "TRIAGE: PRIORITY SIGNS (3TPR-MOB) ASSESSMENT & PROMPT CARE", page: 14,
+        symptoms: ["Priority (3TPR-MOB): tiny baby (<2 mo), very hot/cold temp, trauma/urgent surgical, severe pallor, poisoning history, severe pain, respiratory distress, restless/irritable/lethargic, urgent referral, severe wasting, bilateral foot/face edema, major burns"],
+        investigations: [
+          { test: "Rapid 3TPR-MOB Priority Screen & Targeted Vital Signs / Blood Glucose", expected: "Immediate sorting into Priority (Yellow) vs Queue (Green); identifies infants/children needing prompt physician review" }
+        ],
+        firstLine: "Priority: move to front of queue for rapid assessment; give supportive care while waiting (e.g., Paracetamol for fever, analgesia for burn/trauma pain, keep tiny baby warm) (Route: PO/IV • Duration: Immediate/Prompt).",
+        secondLine: "Escalate immediately to Emergency (ABCDO) resuscitation if any emergency danger sign develops while waiting (Route: Airway/IV • Duration: Immediate).",
+        surgical: "Urgent surgical review for trauma, fractures, acute abdomen, or major burns.",
+        nutrition: "Keep warm; support breastfeeding/oral glucose if alert infant/SAM child with prolonged wait.",
+        nonPharm: "Reassess waiting priority patients frequently so deterioration is caught immediately."
+      },
+      {
+        section: "1.2", name: "AIRWAY OBSTRUCTION & CHOKING (INFANT & CHILD)", page: 20,
+        symptoms: ["Obstructed or absent breathing, sudden choking/coughing/gagging, inspiratory stridor, severe chest wall indrawing, silent chest, or central cyanosis"],
+        investigations: [
+          { test: "Look, Listen, Feel Airway Check & Pulse Oximetry (SpO2)", expected: "Detects absent breath sounds, stridor, or SpO2 <= 90%" }
+        ],
+        firstLine: "Open airway (head tilt-chin lift if non-trauma; jaw thrust if trauma), suction secretions; for choking infant: 5 back slaps (head-down) + 5 chest thrusts; for choking older child: 5 back slaps + up to 5 Heimlich abdominal thrusts; check mouth for visible object; give O2 (nasal prongs 0.5–1 L/min infant, 1–2 L/min older child; face mask 6–10 L/min) and bag-mask ventilation if not breathing (Route: Airway/Inhalation • Duration: Immediate).",
+        secondLine: "Advanced airway (endotracheal intubation, CPAP, cricothyroidotomy, or thoracentesis) if upper airway obstruction persists (Route: Airway • Duration: Immediate).",
+        surgical: "Emergency laryngoscopy/bronchoscopy or tracheostomy/cricothyroidotomy if foreign body or severe upper airway obstruction cannot be cleared.",
+        nutrition: "Resume feeding only after airway is fully patent and child is alert and stable.",
+        nonPharm: "Do NOT perform blind finger sweep in choking; avoid agitation in partial upper airway obstruction."
+      },
+      {
+        section: "1.3", name: "PEDIATRIC SHOCK (NO SEVERE ACUTE MALNUTRITION)", page: 32,
+        symptoms: ["Cold hands with capillary refill time >= 3 seconds", "Weak and fast pulse (palpate brachial in infant, carotid/radial in older child)", "Fluid loss from severe diarrhea, bleeding, or capillary leak in severe sepsis/burn"],
+        investigations: [
+          { test: "Emergency Blood Glucose & Blood Smear / Hb", expected: "Detects hypoglycemia, severe anemia, or malaria parasitemia; draw blood immediately during IV access" }
+        ],
+        firstLine: "Give O2 + keep child warm + stop external bleeding with direct pressure + insert IV/IO line and infuse Ringer's Lactate or Normal Saline 20 mL/kg rapidly; repeat 20 mL/kg up to twice if no improvement (Route: IV/IO • Duration: Acute resuscitation).",
+        secondLine: "If still no improvement after repeated boluses: consider blood transfusion (unless profuse watery diarrhea, where repeat Ringer's Lactate) and manage underlying condition (Route: IV • Duration: Acute).",
+        surgical: "Apply firm direct pressure for external bleeding (do NOT use tourniquet); surgical evaluation for traumatic hemorrhage.",
+        nutrition: "Keep child dry and covered with blankets/warm clothing; transition to oral/NG intake once stabilized.",
+        nonPharm: "Reassess circulation (hand warmth, pulse rate/strength, capillary refill) after each bolus; avoid overhydration."
+      },
+      {
+        section: "1.3", name: "PEDIATRIC SHOCK WITH SEVERE ACUTE MALNUTRITION (SAM)", page: 34,
+        symptoms: ["Lethargic or unconscious child with cold hands", "Plus either slow capillary refill (>= 3 seconds) or weak/fast/absent radial or femoral pulses", "Absence of signs of heart failure in an edematous child"],
+        investigations: [
+          { test: "Blood Glucose & Hb / Crossmatch", expected: "Checks for hypoglycemia and severe anemia before/during slow fluid therapy" }
+        ],
+        firstLine: "Weigh child + give IV glucose + give Normal Saline or Ringer's Lactate with 5% glucose (or half-strength Darrow's with 5% glucose) 15 mL/kg IV over 1 hour (Route: IV • Duration: 1 hr then reassess).",
+        secondLine: "Monitor pulse and RR every 5–10 min (stop IV if pulse rises by 15 or RR by 5/min); if improved, repeat 15 mL/kg over 1 hr or switch to oral/ReSoMal after 2 hrs; if no improvement, call senior & transfuse fresh whole blood 10 mL/kg slowly over 3 hrs (Route: IV/PO • Duration: Monitored).",
+        surgical: "Not applicable unless specific surgical complication is present.",
+        nutrition: "Follow National SAM Guideline; transition to ReSoMal / F-75 once improved; avoid rapid/excessive IV fluids.",
+        nonPharm: "Check pulse and breathing rate every 5–10 minutes during IV infusion; keep warm."
+      },
+      {
+        section: "1.3", name: "COMA AND CONVULSIONS IN CHILDREN (EMERGENCY)", page: 36,
+        symptoms: ["Coma (unresponsive to voice/shaking and pain on AVPU scale) or active convulsions", "Hypoglycemia defined as blood glucose < 2.5 mmol/L (45 mg/dL) in well-nourished or < 3 mmol/L (54 mg/dL) in SAM"],
+        investigations: [
+          { test: "Point-of-Care Blood Glucose", expected: "< 2.5 mmol/L (45 mg/dL) well-nourished or < 3 mmol/L (54 mg/dL) SAM (treat empirically if unavailable)" },
+          { test: "Emergency Blood Tests (Malaria Smear, Hb, Electrolytes/CSF as indicated)", expected: "Identifies cerebral malaria, meningitis, or metabolic derangements" }
+        ],
+        firstLine: "Manage airway + give O2 + check/treat hypoglycemia with 5 mL/kg of 10% glucose IV rapidly (recheck in 30 min); if convulsing now, give Diazepam 0.5 mg/kg (0.1 mL/kg) rectally or 0.25 mg/kg (0.05 mL/kg) IV slowly over >= 1 min (Route: IV/Rectal • Duration: Immediate).",
+        secondLine: "Reassess after 10 min; if still convulsing, repeat Diazepam or give Lorazepam/Midazolam; if persistent after 2nd dose, give Phenytoin 20 mg/kg IV/IO over 20 min (1 mg/kg/min) or Phenobarbital 15–20 mg/kg IV/IO (Route: IV/IO • Duration: Acute).",
+        surgical: "Stabilize cervical spine before moving if head/neck trauma is suspected; log-roll if vomiting/turning.",
+        nutrition: "Feed once conscious; if unable to feed with aspiration risk, give milk or sugar solution (4 level tsp sugar [20 g] in 200 mL water) via NG tube.",
+        nonPharm: "Place breathing unconscious child in recovery position (if no trauma); never restrain or put objects in mouth during convulsion; have bag-mask ready for respiratory depression."
+      },
+      {
+        section: "1.3", name: "HYPOGLYCEMIA IN CHILDREN (EMERGENCY)", page: 37,
+        symptoms: ["Blood glucose < 2.5 mmol/L (45 mg/dL) in a well-nourished child or < 3.0 mmol/L (54 mg/dL) in a severely malnourished (SAM) child", "Lethargy, unconsciousness, convulsions, jitteriness/tremors, sweating, hypothermia, or poor feeding"],
+        investigations: [
+          { test: "Point-of-Care Blood Glucose (Before & 30 Min After Treatment)", expected: "< 2.5 mmol/L (45 mg/dL) well-nourished or < 3.0 mmol/L (54 mg/dL) in SAM; repeat check 30 min after bolus" }
+        ],
+        firstLine: "Give 5 mL/kg of 10% glucose IV rapidly (or 50 mL of 10% glucose/sucrose PO/NG if SAM child is alert and able to drink safely); recheck blood glucose after 30 minutes and repeat 5 mL/kg 10% glucose IV if still low (Route: IV/PO/NG • Duration: Immediate & 30-min recheck).",
+        secondLine: "Prevent recurrence by feeding immediately once conscious, or infusing maintenance IV fluids containing 5–10% dextrose if unable to feed orally (Route: PO/NG/IV • Duration: Until feeding established).",
+        surgical: "Not applicable.",
+        nutrition: "Give milk or sugar solution (4 level teaspoons sugar [20 g] in 200 mL clean water) via NG tube if unable to feed without aspiration risk, or initiate F-75 q2h in SAM.",
+        nonPharm: "Keep child warm (hypoglycemia and hypothermia frequently coexist); investigate underlying cause (severe malaria, sepsis, SAM, prolonged fasting)."
+      },
+      {
+        section: "1.5", name: "CARDIOPULMONARY RESUSCITATION (CPR) IN CHILDREN", page: 42,
+        symptoms: ["Unresponsive to verbal/painful stimuli with absent/inadequate breathing and no pulse palpated within 10 seconds", "Often preceded by respiratory distress or early shock"],
+        investigations: [
+          { test: "Responsiveness, Airway (Look/Listen/Feel) & Pulse Check (<10s)", expected: "Brachial pulse in infant/small child; carotid or radial pulse in older child; absent pulse after 10s requires chest compressions" }
+        ],
+        firstLine: "Check responsiveness -> open airway -> give 2 rescue breaths via bag-mask (or mouth-to-barrier) observing chest rise -> if no pulse after 10s, start chest compressions at rate 100/min, depth 1/3 to 1/2 AP chest diameter (older child: 2 hands above xiphoid; <8 yr: 1 hand; infant: 2 fingers below nipples for 1 rescuer or 2-thumb encircling for 2 rescuers) (Route: Resuscitation • Duration: Cycles of CPR).",
+        secondLine: "Allow full chest recoil, minimize interruptions, rotate rescuers every 2 minutes (or sooner if tired), and give oxygen/advanced resuscitation support as available (Route: Resuscitation/Inhalation • Duration: Up to 20 min).",
+        surgical: "Not applicable during basic CPR unless reversible surgical/thoracic emergency is identified.",
+        nutrition: "Post-resuscitation stabilization and supportive care once spontaneous circulation/breathing returns.",
+        nonPharm: "May consider discontinuing resuscitation if no return of spontaneous breathing/heartbeat after 20 minutes of proper CPR."
+      },
+      {
+        section: "1.7", name: "BURN INJURY IN CHILDREN", page: 47,
+        symptoms: ["Thermal, scalding, chemical, or electrical burns with risk of fluid loss, airway swelling, or shock", "Shock common when burns involve > 10–12% TBSA; major burns include > 10% TBSA, face/neck/hands/feet/perineum/joints, circumferential, inhalation, or electrical"],
+        investigations: [
+          { test: "TBSA % Estimation, Blood Glucose & Hb/Electrolytes", expected: "Guides fluid resuscitation (bolus if >= 20% TBSA; IV access for >= 10% TBSA, inhalation, or electrical burns)" },
+          { test: "Airway & Neurological Assessment", expected: "Detects airway edema over next 24 hours, hypoxia, or CO poisoning" }
+        ],
+        firstLine: "Cool burn area with cold tap water within 30 min for 20 min (avoid for large burns/hypothermia; never use ice or grease/butter/oil) + remove clothing/rings + give 100% O2 if inhalation burn + secure IV for >= 10% TBSA (Route: Topical/IV/Inhalation • Duration: Immediate & 24h).",
+        secondLine: "For severe burn (>= 20% TBSA): give 20 mL/kg crystalloids initially, then Parkland formula (4 mL Lactated Ringer x kg x % BSA burned) + maintenance fluids (add 5% dextrose in 1st 24h if < 5 yrs); half in first 8h, half over next 16h (Route: IV • Duration: 24 hours).",
+        surgical: "Early intubation or tracheotomy if airway swelling threatens obstruction; surgical wound care per Chapter 9.",
+        nutrition: "Add 5% dextrose in first 24h for children < 5 years; maintain hydration and nutritional support.",
+        nonPharm: "Admit if > 10% TBSA, critical sites, circumferential, inhalation/electrical, or suspected abuse; never apply circumferential adhesive plaster."
+      },
+      {
+        section: "1.8", name: "POISONING: GENERAL DECONTAMINATION & UNKNOWN TOXIN", page: 48,
+        symptoms: ["Unexplained acute illness or witnessed/suspected ingestion, inhalation, or skin/eye exposure within 1 hour (emergency)", "Toxidrome clues: altered consciousness, abnormal pupils, unusual breath odor, excessive secretions, arrhythmia, or respiratory depression"],
+        investigations: [
+          { test: "Blood Glucose, Agent/Container Identification & Toxidrome Exam", expected: "Detects hypoglycemia; checks pupils, breath odor, skin, bowel sounds, and exact time/dose of exposure" }
+        ],
+        firstLine: "ABCDO + decontamination within 1h: skin wash with water/soap; eye rinse 10–15 min; activated charcoal 1 g/kg (max 50g, in 8–10x water) within 1–4h (NOT for caustics, hydrocarbons, alcohol, heavy metals, iron, lithium); gastric lavage (24–28 FG tube, 15 mL/kg NS max 200–400 mL) only within 1h if life-threatening & airway protected (Route: PO/NG/Topical • Duration: Acute).",
+        secondLine: "Administer specific antidote once toxin identified; give IV fluids/anticonvulsants/oxygen as clinically indicated (Route: IV/PO/Inhalation • Duration: Until stabilized).",
+        surgical: "Airway intubation if airway compromised before charcoal/lavage.",
+        nutrition: "Maintain hydration and euglycemia; keep NPO until airway reflexes intact.",
+        nonPharm: "Observe 4–24 hours; never induce vomiting (ipecac) or use cathartics; counsel parents on safe storage of medicines/chemicals."
+      },
+      {
+        section: "1.8", name: "POISONING: CORROSIVE / CAUSTIC INGESTION", page: 50,
+        symptoms: ["Ingestion of strong acid or alkali (bleach, drain cleaner, battery acid, caustic soda)", "Pain, drooling, burns/ulceration of lips, mouth, or throat, dysphagia, vomiting, or stridor/respiratory distress"],
+        investigations: [
+          { test: "Airway / Oropharyngeal Exam & Chest/Abdominal X-Ray (if perforation suspected)", expected: "Detects mucosal burns, laryngeal edema/stridor, pneumomediastinum, or free subdiaphragmatic air" }
+        ],
+        firstLine: "ABCDO + maintain airway + keep NPO if symptomatic/stridor/unable to swallow; give analgesia and IV maintenance fluids (Route: IV/Airway • Duration: Acute).",
+        secondLine: "Do NOT give activated charcoal, do NOT perform gastric lavage, and do NOT induce vomiting; dilute with small sips of milk or water ONLY within 30 min if mildly symptomatic and swallowing safely (Route: PO/IV • Duration: Immediate).",
+        surgical: "Urgent surgical/ENT evaluation for airway compromise, esophageal injury, or GI perforation.",
+        nutrition: "Keep NPO/IV if severe corrosive or GI/airway risk until esophageal injury is evaluated.",
+        nonPharm: "Observe closely for delayed airway swelling or esophageal stricture."
+      },
+      {
+        section: "1.8", name: "POISONING: HYDROCARBON INGESTION (KEROSENE / PETROL)", page: 51,
+        symptoms: ["Ingestion/aspiration of kerosene, petrol, turpentine, or lamp oil", "Immediate coughing, choking, gagging, tachypnea, wheeze/crackles (chemical pneumonitis), fever, or CNS drowsiness"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2) & Chest X-Ray (at 6 Hours Post-Ingestion)", expected: "Detects hypoxemia and aspiration/chemical pneumonitis infiltrates" }
+        ],
+        firstLine: "ABCDO + give O2 if SpO2 < 90% or respiratory distress + remove contaminated clothes and wash skin with soap and water (Route: Inhalation/Topical • Duration: Acute & 6–24h observation).",
+        secondLine: "Do NOT induce vomiting, do NOT give activated charcoal, and do NOT perform gastric lavage (high aspiration risk); give antibiotics ONLY if secondary bacterial pneumonia develops (Route: IV/PO • Duration: Per clinical course).",
+        surgical: "Not applicable.",
+        nutrition: "Resume oral feeds once respiratory status and consciousness are stable.",
+        nonPharm: "Observe for at least 6–24 hours; avoid corticosteroids or routine prophylactic antibiotics."
+      },
+      {
+        section: "1.8", name: "POISONING: ORGANOPHOSPHATE / CARBAMATE INSECTICIDES", page: 52,
+        symptoms: ["DUMBBELS muscarinic signs: diarrhea, urination, miosis (pinpoint pupils), bronchorrhea/bronchospasm, bradycardia, emesis, lacrimation, salivation/sweating", "Nicotinic/CNS signs: muscle fasciculations, weakness/paralysis, convulsions, or coma"],
+        investigations: [
+          { test: "Clinical Toxidrome Exam, SpO2 & Blood Glucose", expected: "Pinpoint pupils, profuse bronchial secretions, bradycardia, and muscle fasciculations confirm cholinergic crisis" }
+        ],
+        firstLine: "ABCDO + remove contaminated clothes & wash skin/hair with soap and water (wear gloves) + O2 + Atropine 0.05–0.1 mg/kg (2–5 mg adolescent) IV/IM every 10–30 min until bronchial secretions dry, pupils dilate, and HR > 100/min (Route: IV/IM/Topical • Duration: Until atropinized & tapered).",
+        secondLine: "Add Pralidoxime 25–50 mg/kg IV over 30 min (repeat in 1–2h then q10–12h if needed) for muscle weakness/nicotinic symptoms; treat convulsions with Diazepam (Route: IV • Duration: 24–48h+).",
+        surgical: "Endotracheal intubation and suctioning if severe bronchorrhea or respiratory muscle paralysis occurs.",
+        nutrition: "Keep NPO during acute cholinergic crisis/secretions; give IV maintenance fluids.",
+        nonPharm: "Staff must wear protective gloves/apron during skin decontamination to avoid secondary poisoning."
+      },
+      {
+        section: "1.8", name: "POISONING: PARACETAMOL (ACETAMINOPHEN) OVERDOSE", page: 53,
+        symptoms: ["Ingestion of >= 150 mg/kg paracetamol (or >= 7.5 g in adolescents)", "Often asymptomatic or mild nausea/vomiting in first 24h, followed by right upper quadrant pain, jaundice, coagulopathy, and hepatic failure (24–72h)"],
+        investigations: [
+          { test: "Serum Paracetamol Level (at >= 4 Hours Post-Ingestion), LFTs, INR & Blood Glucose", expected: "Plots toxic threshold at 4h; rising AST/ALT, INR, and hypoglycemia indicate hepatotoxicity" }
+        ],
+        firstLine: "Give Activated Charcoal 1 g/kg PO if within 1–2 hours + start antidote within 8 hours (or immediately if toxic dose/level): IV N-Acetylcysteine (NAC: 150 mg/kg in 15 min, then 50 mg/kg over 4h, then 100 mg/kg over 16h) OR oral Methionine (Route: PO/IV • Duration: 20–21h IV NAC protocol).",
+        secondLine: "Continue NAC infusion if hepatotoxicity/elevated transaminases or coagulopathy develop; manage hypoglycemia and hepatic encephalopathy supportively (Route: IV • Duration: Until liver function recovers).",
+        surgical: "Not applicable.",
+        nutrition: "Maintain euglycemia with dextrose-containing fluids and supportive nutrition.",
+        nonPharm: "Monitor liver enzymes, INR, renal function, and blood glucose daily."
+      },
+      {
+        section: "1.8", name: "POISONING: PHENOBARBITAL OVERDOSE", page: 54,
+        symptoms: ["Drowsiness, ataxia, slurred speech, CNS depression/coma, respiratory depression, hypotension, hypothermia, and bradycardia"],
+        investigations: [
+          { test: "Serum Phenobarbital Level, Blood Glucose & SpO2 / Blood Gas", expected: "Therapeutic level 15–40 mcg/mL; > 40–60 mcg/mL indicates toxicity" }
+        ],
+        firstLine: "ABCDO + airway protection/ventilation + O2 + IV fluids for hypotension + Multiple-Dose Activated Charcoal (MDAC) 0.25–0.5 g/kg every 3–4 hours (via NG tube if airway protected) to enhance elimination (Route: PO/NG/IV • Duration: Until level falls & alert).",
+        secondLine: "Urinary alkalinization (sodium bicarbonate IV) or hemodialysis in severe refractory toxicity with coma/hypotension (Route: IV • Duration: Acute).",
+        surgical: "Endotracheal intubation for airway protection in deep coma/respiratory depression.",
+        nutrition: "Keep NPO while sedated/comatose; provide IV maintenance fluids with glucose.",
+        nonPharm: "Keep warm (prevent hypothermia) and monitor RR, SpO2, BP, and consciousness continuously."
+      },
+      {
+        section: "1.8", name: "POISONING: CARBON MONOXIDE (CO)", page: 55,
+        symptoms: ["Exposure to smoke, charcoal stove/generator exhaust in enclosed space", "Headache, dizziness, nausea/vomiting, confusion, convulsions, coma, dyspnea, or cherry-pink skin/mucosa (SpO2 may appear falsely normal on standard pulse oximeter)"],
+        investigations: [
+          { test: "Clinical Exposure History, Carboxyhemoglobin Level (if available), Blood Glucose & ECG", expected: "Elevated COHb confirms poisoning; standard pulse oximetry cannot distinguish COHb from oxyhemoglobin" }
+        ],
+        firstLine: "Remove immediately from exposure source + ABCDO + give 100% high-flow Oxygen via tight-fitting non-rebreather face mask (or endotracheal tube if comatose) for at least 6–24 hours until symptom-free (Route: Inhalation • Duration: 6–24 hours).",
+        secondLine: "Manage convulsions (Diazepam), cerebral edema, or arrhythmias supportively; hyperbaric oxygen if available for severe neurological/cardiac toxicity (Route: IV/Inhalation • Duration: Acute).",
+        surgical: "Endotracheal intubation if comatose or inhalation airway burn present.",
+        nutrition: "Maintain hydration and euglycemia.",
+        nonPharm: "Educate family on adequate ventilation when using charcoal/wood stoves indoors."
+      },
+      {
+        section: "1.8", name: "SNAKE BITE ENVENOMING IN CHILDREN", page: 57,
+        symptoms: ["Fang marks, severe limb pain/progressive swelling, local bleeding/blistering, tender regional lymph nodes", "Systemic envenoming: shock, neurotoxicity (ptosis, ophthalmoplegia, bulbar palsy, respiratory paralysis), or coagulopathy/spontaneous bleeding"],
+        investigations: [
+          { test: "20-Minute Whole Blood Clotting Test (20WBCT), Hemoglobin & Hourly Neuro/Vascular Exam", expected: "Unclotted blood at 20 min confirms coagulopathy; hourly monitoring detects progressive neurotoxicity/swelling over >= 24 hours" }
+        ],
+        firstLine: "ABCDO + immobilize/splint bitten limb below heart level + firm bandage proximal from fingers/toes + clean wound + polyvalent antivenom IV diluted in 2–3 vols 0.9% NS over 1h (22–40 mL mild up to 200–400 mL severe; have Epinephrine 10 mcg/kg IM ready for anaphylaxis) (Route: IV/IM • Duration: Immediate & >= 24h observation).",
+        secondLine: "Mechanical/manual ventilation for respiratory muscle paralysis; repeat antivenom after 1–2h if ongoing bleeding/20WBCT incoagulable or neurotoxic deterioration (Route: IV/Airway • Duration: Per clinical course).",
+        surgical: "Surgical consult for compartment syndrome, limb ischemia/necrosis, debridement/fasciotomy, or tracheostomy in bulbar paralysis.",
+        nutrition: "Oral/NG fluids per daily maintenance (monitor intake/output).",
+        nonPharm: "Do NOT cut/suck wound or apply tourniquet; avoid IM injections and NSAIDs/Aspirin; monitor hourly for >= 24 hours."
+      },
+      {
+        section: "1.8", name: "DROWNING & NEAR-DROWNING IN CHILDREN", page: 59,
+        symptoms: ["Submersion in water with hypoxia, apnea or severe respiratory distress, cyanosis, coughing/frothy sputum", "Hypothermia (< 35°C; severe < 32°C), altered consciousness/coma, or suspected head/neck/cervical spine injury (diving/falls)"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2), Core Temperature, Blood Glucose & Electrolytes (Na+)", expected: "Detects hypoxemia, hypothermia (< 32°C severe), hypoglycemia, and hyponatremia/cerebral edema risk" }
+        ],
+        firstLine: "ABCs (stabilize cervical spine if diving/fall) + 100% O2 + bag-mask ventilation/CPR if apneic/pulseless + remove wet clothes + dry & rewarm externally if temp > 32°C, or warmed IV fluid (39°C)/warmed NS gastric/bladder lavage if < 32°C (Route: Inhalation/IV • Duration: Immediate & 24h observation).",
+        secondLine: "Give antibiotics ONLY if signs of pulmonary infection/aspiration pneumonia develop; treat convulsions and cerebral edema supportively (Route: IV/PO • Duration: Per clinical course).",
+        surgical: "Stabilize neck/spine if diving/trauma suspected; surgical/orthopedic review if spinal injury confirmed.",
+        nutrition: "Correct hypoglycemia promptly; keep NPO initially until respiratory status and consciousness stabilize.",
+        nonPharm: "Observe all submersion victims for at least 24 hours for delayed pulmonary edema; check glucose and Na+ regularly."
+      },
+      {
+        section: "3.1", name: "ESSENTIAL NEWBORN CARE (ENC) AT DELIVERY", page: 65,
+        symptoms: ["Newborn delivery requiring immediate thermal protection, breathing evaluation, cord care, early breastfeeding, eye/vitamin K care, and 24h delayed bath", "Warning signs: not crying/gasping at birth, cord bleeding/pus/redness, temp <36.5°C or >37.5°C, or poor feeding"],
+        investigations: [
+          { test: "Breathing & Heart Rate Check + Complete Exam Within 90 Minutes", expected: "Normal RR 30–60/min without chest indrawing/grunting; birth weight and exam completed once warm/stable" }
+        ],
+        firstLine: "Dry thoroughly on mother's abdomen (suction only if meconium/thick mucus/blood) + stimulate back/soles + skin-to-skin & cover + delayed cord clamping (1–3 min or pulsations cease) + apply 4% chlorhexidine gel once daily for 7 days + Vitamin K IM (1 mg if >=34 wks; 0.5 mg if <34 wks) + tetracycline eye ointment within 1h (Route: IM/Topical/PO • Duration: Immediate & 7d cord care).",
+        secondLine: "If not breathing/gasping after stimulation: cut cord rapidly and start bag-mask ventilation within golden minute (see Neonatal Resuscitation) (Route: Bag-mask • Duration: First golden minute).",
+        surgical: "Not applicable unless congenital anomaly is present.",
+        nutrition: "Initiate breastfeeding within 1st hour; feed day and night >=8 times/24h (every 2h if <2.5 kg); no extra water or bottles/pacifiers.",
+        nonPharm: "Defer bath for >=24 hours; place ID bands on wrist/ankle; give EPI vaccines as scheduled; complete exam within 90 minutes."
+      },
+      {
+        section: "3.2", name: "NEONATAL RESUSCITATION & BIRTH ASPHYXIA", page: 71,
+        symptoms: ["Baby not crying or breathing properly, gasping, or poor muscle tone/limpness at birth", "Heart rate < 100/min or < 60/min after 30–60 seconds of positive pressure ventilation"],
+        investigations: [
+          { test: "Heart Rate Auscultation (Stethoscope) & Chest Movement Check", expected: "HR > 100/min with spontaneous breathing indicates recovery; HR < 60/min requires chest compressions" },
+          { test: "Blood Glucose & Monitoring for HIE Signs", expected: "Detects post-asphyxia hypoglycemia, convulsions, apnea, or inability to suck" }
+        ],
+        firstLine: "Dry immediately, keep warm, stimulate by rubbing back 2–3x (suction only if meconium/secretions block airway); if not breathing/gasping, position head slightly extended and start bag-mask ventilation within 1 min at 40–60 breaths/min (air if > 32 wks; 30% O2 if very preterm) (Route: Bag-mask/Inhalation • Duration: Until HR > 100 & breathing well).",
+        secondLine: "If HR < 60/min despite adequate ventilation, give chest compressions (90/min coordinated with 30 breaths/min, 3:1 ratio, thumbs just below nipple line compressing 1/3 AP chest) + higher O2; consider IV adrenaline if HR remains < 60/min (Route: IV/Resuscitation • Duration: Up to 10–20 min).",
+        surgical: "Not applicable.",
+        nutrition: "Skin-to-skin contact once stabilized; feed expressed breast milk via NG tube or cup if unable to suck.",
+        nonPharm: "Stop resuscitation if no heartbeat beyond 10 min or no breathing & HR < 60/min after 20 min effective resuscitation; monitor post-resuscitation for apnea/convulsions."
+      },
+      {
+        section: "3.5", name: "NEONATAL HYPOTHERMIA & COLD STRESS", page: 76,
+        symptoms: ["Axillary temperature < 36.5°C (cold stress 36.0–36.4°C; moderate hypothermia 32.0–35.9°C; severe hypothermia < 32.0°C)", "Cold extremities/abdomen, lethargy, weak cry, poor sucking, bradycardia, slow/irregular breathing, or sclerema"],
+        investigations: [
+          { test: "Axillary Temperature (Every 30–60 Min During Rewarming) & Blood Glucose", expected: "Confirms hypothermia and rules out associated neonatal hypoglycemia (< 2.2 mmol/L [40 mg/dL])" }
+        ],
+        firstLine: "Remove wet clothes, cover head with warm cap, and rewarm immediately via skin-to-skin contact (Kangaroo Mother Care) in warm room (25–28°C) or under radiant warmer/incubator (Route: Thermal/KMC • Duration: Until temp 36.5–37.5°C).",
+        secondLine: "Check blood glucose and treat hypoglycemia (2 mL/kg 10% dextrose IV or expressed breast milk); evaluate and treat for neonatal sepsis if temperature fails to rise or danger signs present (Route: IV/PO • Duration: Acute).",
+        surgical: "Not applicable.",
+        nutrition: "Encourage early/frequent breastfeeding or expressed breast milk via cup/NG tube once rewarming starts.",
+        nonPharm: "Monitor axillary temperature every 30 minutes until normal (36.5–37.5°C), then every 2–4 hours; defer bathing."
+      },
+      {
+        section: "3.6", name: "NEONATAL HYPOGLYCEMIA", page: 78,
+        symptoms: ["Blood glucose < 2.2 mmol/L (40 mg/dL) (or < 2.5 mmol/L [45 mg/dL] in symptomatic newborn)", "Jitteriness/tremors, irritability, high-pitched cry, lethargy, hypotonia, apnea/cyanosis, poor feeding, hypothermia, or convulsions"],
+        investigations: [
+          { test: "Point-of-Care Blood Glucose (Baseline & 30 Min After Treatment)", expected: "< 2.2 mmol/L (40 mg/dL); repeat check 30 min after bolus and before feeds until stable >= 2.5 mmol/L" }
+        ],
+        firstLine: "If symptomatic or blood glucose < 1.1 mmol/L (20 mg/dL) or unable to feed: give 2 mL/kg of 10% glucose IV slowly over 2–3 min, followed by continuous 10% dextrose IV infusion at 60–80 mL/kg/day (GIR 4–6 mg/kg/min) (Route: IV • Duration: Until blood glucose stable).",
+        secondLine: "If asymptomatic and blood glucose 1.1–2.2 mmol/L (20–40 mg/dL): feed expressed breast milk (or 10% glucose 5 mL/kg) PO/NG immediately and recheck blood glucose in 30 minutes; give IV 10% glucose if still < 2.2 mmol/L (Route: PO/NG/IV • Duration: 30-min recheck).",
+        surgical: "Not applicable.",
+        nutrition: "Initiate and maintain frequent breastfeeding (every 2–3 hours) or expressed breast milk via NG/cup; taper IV dextrose gradually as enteral feeds increase.",
+        nonPharm: "Keep baby warm (skin-to-skin); screen high-risk newborns (preterm, LBW, SGA, infant of diabetic mother, asphyxia, sepsis)."
+      },
+      {
+        section: "3.7", name: "NEONATAL SEPSIS (SERIOUS BACTERIAL INFECTION)", page: 80,
+        symptoms: ["Danger signs: poor feeding, convulsions, drowsy/unconscious, movement only on stimulation or no movement, fast breathing (> 60/min), grunting, severe chest indrawing, temp > 38°C or < 35.5°C, cyanosis, severe jaundice, abdominal distension", "Localizing signs: skin pustules, omphalitis/pus/redness, or painful/swollen joint"],
+        investigations: [
+          { test: "Blood Culture, CBC, Blood Glucose & Malaria Smear (if febrile in endemic area)", expected: "Identifies bacteremia, leukocytosis/leukopenia/thrombocytopenia, hypoglycemia (< 2.2 mmol/L [40 mg/dL]), or rare neonatal malaria" },
+          { test: "Lumbar Puncture (CSF Analysis/Culture)", expected: "Performed once stabilized (ideally within 2h of starting antibiotics) to exclude coexisting neonatal meningitis" }
+        ],
+        firstLine: "Admit + O2 if cyanosed/respiratory distress/SpO2 <= 90% + treat hypoglycemia (2 mL/kg 10% glucose IV push) + first-line Ampicillin (50 mg/kg IV/IM q12h if <= 7d; q8h if > 7d) and Gentamicin (3–5 mg/kg IV/IM once daily) for 7–10 days (Route: IV/IM • Duration: 7–10 days).",
+        secondLine: "If staphylococcal infection suspected (extensive skin pustules, abscess, omphalitis): use IV Cloxacillin (50 mg/kg q12h/q8h) + Gentamicin; if no improvement in 48–72h, switch to Cefotaxime or Ceftriaxone + Gentamicin (Route: IV/IM • Duration: 7–10+ days).",
+        surgical: "Incision and drainage if deep abscess develops; refer if no improvement within 2–3 days.",
+        nutrition: "Support breastfeeding or expressed breast milk; withhold oral feeds if lethargic/unconscious/frequent convulsions or ileus.",
+        nonPharm: "Keep infant warm, monitor glucose and danger signs frequently, reassess response within 48–72 hours."
+      },
+      {
+        section: "3.8", name: "NEONATAL MENINGITIS", page: 82,
+        symptoms: ["Neonate with sepsis danger signs plus bulging anterior fontanelle, high-pitched cry, irritability, neck retraction/opisthotonos, apnea, or convulsions"],
+        investigations: [
+          { test: "Lumbar Puncture (CSF Cell Count, Glucose, Protein, Gram Stain & Culture)", expected: "CSF WBC > 20–30/mm3 (neutrophil-predominant), low CSF glucose (< 50% blood glucose), elevated CSF protein (> 1.0–1.5 g/L)" },
+          { test: "Blood Culture & Blood Glucose", expected: "Paired blood glucose for CSF comparison; identifies concurrent bacteremia" }
+        ],
+        firstLine: "Admit + O2 + check/treat hypoglycemia + Ampicillin (100 mg/kg IV q12h if <= 7d; q8h if > 7d) PLUS Gentamicin (or Cefotaxime 50 mg/kg IV q12h/q8h) for 3 weeks (21 days) (Route: IV • Duration: 3 weeks).",
+        secondLine: "Alternative regimen: Ceftriaxone (50 mg/kg IV q12h or 100 mg/kg once daily—avoid if hyperbilirubinemic/preterm, prefer Cefotaxime) + Gentamicin for 3 weeks; treat convulsions with Phenobarbital 20 mg/kg IV load (Route: IV • Duration: 3 weeks).",
+        surgical: "Neurosurgical/ultrasound review if head circumference increases rapidly (hydrocephalus) or subdural effusion develops.",
+        nutrition: "Keep NPO initially if comatose/convulsing; give IV maintenance fluids and start expressed breast milk via NG tube once stabilized.",
+        nonPharm: "Measure head circumference daily, keep warm, and arrange hearing and neurodevelopmental follow-up after discharge."
+      },
+      {
+        section: "3.9", name: "NEONATAL CONVULSIONS (SEIZURES)", page: 84,
+        symptoms: ["Subtle seizures (eye deviation, blinking, lip-smacking/sucking, cycling limb movements, apnea) or clonic/tonic/myoclonic jerks in first 28 days of life", "Often caused by birth asphyxia (HIE), hypoglycemia, hypocalcemia, meningitis, sepsis, or intracranial hemorrhage"],
+        investigations: [
+          { test: "Immediate Blood Glucose & Serum Calcium / Electrolytes", expected: "Detects hypoglycemia (< 2.2 mmol/L [40 mg/dL]) or hypocalcemia (< 1.75 mmol/L [7 mg/dL])" },
+          { test: "Lumbar Puncture & Sepsis Workup (Blood Culture, CBC)", expected: "Rules out neonatal meningitis or sepsis once stabilized" }
+        ],
+        firstLine: "Ensure airway & O2 + check/treat hypoglycemia (2 mL/kg 10% glucose IV push) + give Phenobarbital 20 mg/kg IV slowly over 10–15 min (or IM if no IV access) (Route: IV/IM • Duration: Acute loading).",
+        secondLine: "If convulsions persist after 15–30 min: give additional Phenobarbital 10 mg/kg IV (up to total 40 mg/kg), then Phenytoin 20 mg/kg IV slowly over 20 min; if hypocalcemia suspected, give 10% Calcium Gluconate 1–2 mL/kg IV slowly with HR monitoring (Route: IV • Duration: Acute).",
+        surgical: "Not applicable.",
+        nutrition: "Keep NPO during active seizures; feed expressed breast milk via NG tube once convulsions are controlled.",
+        nonPharm: "Do NOT use Diazepam as first-line in neonates (risk of respiratory depression and bilirubin displacement); keep warm and monitor breathing/HR."
+      },
+      {
+        section: "3.10", name: "PRETERM & LOW BIRTH WEIGHT (LBW) INFANTS & KANGAROO MOTHER CARE (KMC)", page: 88,
+        symptoms: ["Preterm (< 37 weeks gestation), Low Birth Weight (< 2.5 kg), or Very Low Birth Weight (< 1.5 kg)", "Prone to hypothermia (< 36.5°C), hypoglycemia, feeding intolerance, apnea, and infection", "Discharge readiness: sustained weight gain >= 15 g/kg/day for 3 days, normal temp for 3 days, sucking well, weekly follow-up until 3 kg"],
+        investigations: [
+          { test: "Daily Weight, Axillary Temperature & Blood Glucose Monitoring", expected: "Tracks growth (>= 15 g/kg/day after initial loss), thermal stability (36.5–37.5°C), and euglycemia (>= 2.5 mmol/L)" }
+        ],
+        firstLine: "Kangaroo Mother Care (KMC) for stable babies < 2000g: continuous 24h skin-to-skin contact upright on mother's chest with cap, nappy, and socks + early frequent expressed breast milk/breastfeeding (every 2h) (Route: KMC/PO/NG • Duration: Until >= 2500g or baby resists KMC).",
+        secondLine: "If unstable (< 1.5 kg or sick): radiant warmer/incubator care with IV glucose-electrolyte fluids transitioning gradually to enteral expressed breast milk (Route: IV/NG • Duration: Until stable for continuous KMC).",
+        surgical: "Not applicable.",
+        nutrition: "<1.5 kg day 1: 10 mL/kg enteral breast milk + 50 mL/kg IV (or 60 mL/kg IV if intolerant), advancing up to 150–180 mL/kg/day; add Vit D 400 IU, Ca 120–140 mg/kg, P 60–90 mg/kg, and Iron 2–4 mg/kg/day from 2 wks until 6 mo.",
+        nonPharm: "Maintain thermoregulation; weigh daily; follow up weekly after discharge until 3 kg; do not use water in incubators."
+      },
+      {
+        section: "3.11", name: "RESPIRATORY DISTRESS SYNDROME (RDS / HYALINE MEMBRANE DISEASE)", page: 92,
+        symptoms: ["Preterm newborn developing tachypnea (> 60/min), expiratory grunting, intercostal/subcostal recession, nasal flaring, and cyanosis within first 4 hours of birth"],
+        investigations: [
+          { test: "Pulse Oximetry (Target SpO2 > 90% to < 95%) & Blood Glucose", expected: "Prevents hypoxia and retinopathy of prematurity (hyperoxia); rules out hypoglycemia" },
+          { test: "Chest X-Ray (if available)", expected: "Diffuse ground-glass / reticulogranular appearance with air bronchograms and low lung volumes" }
+        ],
+        firstLine: "Minimal handling + thermal protection + early CPAP + blended O2 (keep SpO2 > 90% to < 95%) + IV maintenance fluids (10% dextrose) + empirical sepsis antibiotics (Ampicillin + Gentamicin) (Route: CPAP/Inhalation/IV • Duration: Until respiratory distress resolves).",
+        secondLine: "Increase CPAP pressure (5–8 cm H2O) and FiO2 as needed; escalate to mechanical ventilation/surfactant if available for severe respiratory failure (Route: Airway/IV • Duration: Acute).",
+        surgical: "Needle aspiration / intercostal chest drain if secondary pneumothorax occurs.",
+        nutrition: "Keep NPO initially during severe distress; start trophic/advancing expressed breast milk via NG tube once respiratory rate and distress improve.",
+        nonPharm: "Maintain SpO2 strictly between 90% and 95% in preterm infants to prevent retinopathy of prematurity."
+      },
+      {
+        section: "3.11", name: "APNEA OF PREMATURITY", page: 94,
+        symptoms: ["Pause in breathing >= 20 seconds, or < 20 seconds accompanied by bradycardia (HR < 100/min) or cyanosis/desaturation in a preterm neonate"],
+        investigations: [
+          { test: "Continuous HR / Respiratory / SpO2 Monitoring, Temperature & Blood Glucose", expected: "Identifies apnea episodes and excludes secondary causes (hypothermia, hypoglycemia, sepsis, NEC, or anemia)" }
+        ],
+        firstLine: "Gentle tactile stimulation (rub back/soles) during episode + bag-mask ventilation if not breathing promptly + Aminophylline (8 mg/kg IV loading dose over 30 min, then 1.5–3 mg/kg IV/PO q8–12h) OR Caffeine citrate (20–25 mg/kg IV/PO load, then 5–10 mg/kg once daily) (Route: IV/PO • Duration: Until 34–36 wks corrected age & apnea-free for 7d).",
+        secondLine: "Add nasal CPAP + O2 (keep SpO2 90–95%) and KMC if apnea persists despite methylxanthine therapy; treat underlying sepsis/anemia/hypoglycemia (Route: CPAP/IV • Duration: Until resolved).",
+        surgical: "Not applicable.",
+        nutrition: "Give expressed breast milk via NG tube if uncoordinated suck-swallow triggers apnea.",
+        nonPharm: "Keep neck in neutral position (avoid hyperflexion/hyperextension); monitor HR and breathing continuously."
+      },
+      {
+        section: "3.12", name: "NECROTIZING ENTEROCOLITIS (NEC)", page: 96,
+        symptoms: ["Preterm/LBW infant developing abdominal distension and tenderness, feeding intolerance/gastric residuals, bile-stained vomiting/aspirate, bloody stools, lethargy, or temperature instability"],
+        investigations: [
+          { test: "Supine & Lateral Decubitus Abdominal X-Ray", expected: "Dilated bowel loops, pneumatosis intestinalis (intramural gas), portal venous gas, or free intraperitoneal air (perforation)" },
+          { test: "Hemoglobin, Platelet Count, Blood Glucose & Blood Culture", expected: "Detects anemia (Hb < 10 g/dL), thrombocytopenia, hypoglycemia, or bacteremia" }
+        ],
+        firstLine: "Stop all enteral feeds (keep NPO) + insert wide-bore NG tube on free drainage/gentle suction + IV glucose-saline maintenance fluids + IV Ampicillin (or Penicillin) + Gentamicin + Metronidazole for 10 days (Route: IV/NG • Duration: 10 days).",
+        secondLine: "Transfuse packed RBCs/whole blood if Hb < 10 g/dL; reintroduce expressed breast milk very slowly (+1–2 mL/feed/day) only after abdomen is soft/non-tender for >= 48h without bloody stools or bilious aspirates (Route: IV/NG • Duration: Per recovery).",
+        surgical: "Urgent pediatric surgical consult if free peritoneal gas (bowel perforation), fixed tender mass, abdominal wall erythema, or clinical deterioration occurs.",
+        nutrition: "Strictly NPO during acute phase; advance expressed breast milk gradually during recovery.",
+        nonPharm: "Measure abdominal girth every 4–6 hours, monitor stools for blood, and maintain strict infection control."
+      },
+      {
+        section: "3.14.1", name: "NEONATAL JAUNDICE (HYPERBILIRUBINEMIA)", page: 99,
+        symptoms: ["Yellowish discoloration of sclera, skin, and mucous membranes (appears when total bilirubin > 7 mg/dL)", "Pathological features: onset < 24h, term >= 8d or preterm > 14d, TSB > 12 mg/dL (term) or > 15 mg/dL (preterm), rise > 5 mg/dL/24h, conjugated bilirubin > 2 mg/dL or > 15% of TB", "Encephalopathy signs: poor reflex, high-pitched cry, hypotonia/hypertonia, opisthotonos, seizures"],
+        investigations: [
+          { test: "Total, Direct & Indirect Serum Bilirubin", expected: "Determines unconjugated vs conjugated hyperbilirubinemia and plots against Bhutani curve" },
+          { test: "Maternal & Neonatal Blood Group/Rh, Coombs Test & CBC/Reticulocyte/Albumin", expected: "Identifies ABO/Rh isoimmunization, hemolysis, infection, or low albumin risk" }
+        ],
+        firstLine: "Plot on Bhutani curve: Phototherapy for indicated unconjugated hyperbilirubinemia (cover eyes, expose maximum skin with diaper, light < 40 cm, turn supine/prone q2h, increase fluid by 25% for insensible loss) (Route: Phototherapy • Duration: Until below threshold).",
+        secondLine: "Double-volume exchange transfusion (2 x 85 mL/kg x wt) if at exchange threshold or acute bilirubin encephalopathy signs; keep NPO 4h pre/post, check RBS q30–60min, give 1 mL/kg calcium gluconate per 100 mL exchanged (Route: Exchange transfusion • Duration: Acute procedure).",
+        surgical: "Abdominal ultrasound / specialist referral if conjugated hyperbilirubinemia or biliary obstruction is suspected.",
+        nutrition: "Ensure adequate feeding; increase breastfeeding frequency in breastfeeding jaundice; pause breast milk 1–3 days only if breast milk jaundice confirmed.",
+        nonPharm: "Monitor weight daily, bilirubin 4h post-exchange, and watch for dehydration, hypothermia, or temperature instability."
+      },
+      {
+        section: "3.14.2", name: "NEONATAL OPHTHALMIA (CONJUNCTIVITIS OF THE NEWBORN)", page: 115,
+        symptoms: ["Purulent eye discharge, swollen red eyelids, and conjunctival injection in first 28 days of life", "Severe hyperacute copious pus (onset 2–5 days) suggests Neisseria gonorrhoeae (risk of corneal perforation/blindness); onset 5–14 days suggests Chlamydia trachomatis"],
+        investigations: [
+          { test: "Conjunctival Swab Gram Stain & Culture (if available) + Corneal Exam", expected: "Gram-negative intracellular diplococci indicate gonococcal ophthalmia; inspect cornea for ulceration/clouding" }
+        ],
+        firstLine: "Gonococcal / severe purulent ophthalmia: Ceftriaxone 50 mg/kg (max 125 mg) IM/IV single dose (or Cefotaxime 100 mg/kg IM/IV single dose if jaundiced/preterm) + frequent normal saline eye irrigation + Tetracycline 1% eye ointment (Route: IM/IV/Topical • Duration: Single dose systemic + eye care).",
+        secondLine: "Chlamydial ophthalmia: oral Erythromycin 12.5 mg/kg 4 times daily for 14 days (or Azithromycin 20 mg/kg once daily x 3 days); treat both parents for STI (Route: PO • Duration: 3–14 days).",
+        surgical: "Urgent ophthalmology referral if corneal ulceration or perforation is present.",
+        nutrition: "Continue breastfeeding.",
+        nonPharm: "Clean eyes hourly with sterile normal saline from inner to outer canthus; wash hands thoroughly after touching eyes."
+      },
+      {
+        section: "3.14.3", name: "OMPHALITIS (UMBILICAL CORD INFECTION)", page: 117,
+        symptoms: ["Pus draining from umbilical stump, periumbilical redness/erythema and swelling", "Severe omphalitis: redness/induration extending > 1 cm onto abdominal wall or systemic sepsis signs (fever/hypothermia, lethargy, poor feeding)"],
+        investigations: [
+          { test: "Clinical Assessment of Erythema Extent & Sepsis Workup (if severe)", expected: "Erythema > 1 cm or systemic danger signs indicate severe omphalitis requiring inpatient IV antibiotics" }
+        ],
+        firstLine: "Mild/localized (pus or redness < 1 cm without systemic signs): clean stump with soap and water, apply 4% chlorhexidine or gentian violet, and give oral Amoxicillin/Cloxacillin for 5 days; Severe (> 1 cm redness or systemic signs): admit for IV Cloxacillin (50 mg/kg q12h/q8h) + Gentamicin (Route: IV/PO/Topical • Duration: 5–10 days).",
+        secondLine: "Add Metronidazole IV if foul-smelling anaerobic discharge or necrotizing abdominal wall infection (necrotizing fasciitis) is suspected (Route: IV • Duration: 7–10 days).",
+        surgical: "Urgent surgical debridement if necrotizing fasciitis or abdominal wall abscess develops.",
+        nutrition: "Continue breastfeeding or expressed breast milk.",
+        nonPharm: "Keep cord clean and dry; fold diaper below umbilical stump; review within 48 hours if treated outpatient."
+      },
+      {
+        section: "3.15", name: "CONGENITAL SYPHILIS (EXPOSED / INFECTED NEWBORN)", page: 121,
+        symptoms: ["LBW, palm/sole maculopapular or bullous rash/peeling, 'snuffles' (infectious rhinitis), hepatosplenomegaly, jaundice, anemia, pseudoparalysis, or sepsis", "Asymptomatic infant born to mother with untreated or inadequately treated syphilis"],
+        investigations: [
+          { test: "Serum & CSF VDRL / RPR & Long-Bone X-Rays (if symptomatic)", expected: "Presumptive/confirmed congenital syphilis warrants neurosyphilis-effective 10-day penicillin therapy" }
+        ],
+        firstLine: "Benzyl penicillin 50,000 units/kg IV/IM q12h for 7 days then q8h for 3 days (total 10 days) OR Procaine penicillin 50,000 units/kg IM once daily for 10 days (Route: IV/IM • Duration: 10 days).",
+        secondLine: "If > 1 day of congenital syphilis therapy is missed, restart the entire 10-day course; screen and treat both parents for syphilis and HIV (Route: IV/IM • Duration: Full 10 days).",
+        surgical: "Not applicable.",
+        nutrition: "Encourage breastfeeding.",
+        nonPharm: "Use gloves when handling moist skin lesions or nasal secretions ('snuffles') during first 24h of treatment."
+      },
+      {
+        section: "3.15", name: "NEWBORN OF MOTHER WITH ACTIVE TUBERCULOSIS", page: 123,
+        symptoms: ["Infant born to mother diagnosed with active TB < 2 months before delivery or after delivery", "Evaluate newborn for congenital/neonatal TB signs: poor feeding, fever, hepatosplenomegaly, respiratory distress, or lymphadenopathy"],
+        investigations: [
+          { test: "Clinical TB Evaluation, Chest X-Ray (at 6 Weeks) & Maternal Sputum/HIV Check", expected: "Rules out active congenital/neonatal TB before starting preventive therapy" }
+        ],
+        firstLine: "If newborn has no signs of active TB: give Isoniazid (INH) prophylaxis 5 mg/kg PO once daily for 6 months; do NOT give BCG vaccine at birth (give BCG 2 weeks after completing 6 months of INH) (Route: PO • Duration: 6 months INH).",
+        secondLine: "If active TB is found on evaluation: start full anti-TB treatment regimen per national guidelines; if BCG was already inadvertently given at birth, complete 6 months INH and repeat BCG 2 weeks after finishing INH (Route: PO • Duration: Full anti-TB course).",
+        surgical: "Not applicable.",
+        nutrition: "Safe and strongly recommended to breastfeed while mother takes anti-TB therapy.",
+        nonPharm: "Ensure mother adheres to anti-TB treatment and practices cough hygiene."
+      },
+      {
+        section: "3.15", name: "NEWBORN OF HEPATITIS B (HBsAg-POSITIVE) MOTHER", page: 124,
+        symptoms: ["Newborn exposed perinatally to HBsAg-positive mother (high risk of chronic HBV infection if untreated, especially if mother is HBeAg-positive)"],
+        investigations: [
+          { test: "Maternal HBsAg Status & Infant HBsAg / Anti-HBs Testing at 9–15 Months", expected: "Confirms protection (anti-HBs >= 10 mIU/mL) and absence of vertical HBV infection after vaccine series" }
+        ],
+        firstLine: "Give Hepatitis B vaccine (Engerix-B 10 mcg IM) within 12 hours of birth (followed by doses at 1 and 6 months, or per national EPI schedule) PLUS Hepatitis B Immune Globulin (HBIG 0.5 mL IM at a different injection site) within 12 hours of birth (Route: IM • Duration: Birth + 1 & 6 mo schedule).",
+        secondLine: "If HBIG is unavailable, give birth-dose Hepatitis B vaccine immediately within 12–24 hours of birth and complete full series (Route: IM • Duration: Vaccine series).",
+        surgical: "Not applicable.",
+        nutrition: "Safe to breastfeed immediately after birth-dose vaccine/HBIG administration.",
+        nonPharm: "Follow up infant at 9–15 months for HBsAg and anti-HBs serology."
+      },
+      {
+        section: "3.15", name: "HIV-EXPOSED NEWBORN (PMTCT PROPHYLAXIS & CARE)", page: 125,
+        symptoms: ["Newborn born to HIV-positive mother requiring immediate postnatal antiretroviral prophylaxis, safe feeding support, and early infant diagnosis"],
+        investigations: [
+          { test: "HIV DNA PCR (at 6 Weeks or Earliest Opportunity, and Post-Weaning)", expected: "Detects vertical HIV infection early; positive PCR requires immediate ART initiation" }
+        ],
+        firstLine: "Initiate infant ARV prophylaxis immediately after birth (e.g., daily Nevirapine and/or Zidovudine for 6–12 weeks per national PMTCT risk protocol) + start Cotrimoxazole Preventive Therapy (CPT) from 6 weeks of age until HIV infection is excluded after breastfeeding cessation (Route: PO • Duration: 6–12 wks ARV prophylaxis + CPT).",
+        secondLine: "If DNA PCR is positive at any point: transition immediately from prophylaxis to full pediatric combination ART per Chapter 8 (Route: PO • Duration: Lifelong ART).",
+        surgical: "Not applicable.",
+        nutrition: "Exclusive breastfeeding for first 6 months (with maternal ART adherence) followed by complementary foods and breastfeeding up to 12–24 months per national PMTCT guidance.",
+        nonPharm: "Ensure maternal ART adherence and scheduled 6-week DNA PCR testing."
+      },
+      {
+        section: "4.2", name: "NON-SEVERE PNEUMONIA IN CHILDREN", page: 134,
+        symptoms: ["Cough or difficult breathing with fast breathing (RR >= 50/min age 2–11 mo; >= 40/min age 1–5 yr)", "Absence of lower chest wall indrawing, stridor in calm child, hypoxemia (SpO2 < 90%), or general danger signs"],
+        investigations: [
+          { test: "Respiratory Rate Count (1 Full Minute) & Pulse Oximetry (SpO2)", expected: "Fast breathing for age with SpO2 >= 90% and no chest indrawing" }
+        ],
+        firstLine: "Outpatient oral Amoxicillin (40 mg/kg twice daily [80 mg/kg/day] for 5 days) + Paracetamol for fever/discomfort (Route: PO • Duration: 5 days).",
+        secondLine: "Reassess after 48–72 hours; if worsening or developing chest indrawing/danger signs, admit and treat as Severe Pneumonia (Route: IV/IM • Duration: 5+ days).",
+        surgical: "Not applicable.",
+        nutrition: "Continue breastfeeding and frequent small feeds; offer extra fluids.",
+        nonPharm: "Counsel caregiver on home danger signs (fast/difficult breathing, chest indrawing, inability to drink/breastfeed, becoming sicker) and mandatory 2-day follow-up."
+      },
+      {
+        section: "4.2", name: "SEVERE PNEUMONIA IN CHILDREN", page: 136,
+        symptoms: ["Cough or difficult breathing PLUS lower chest wall indrawing, SpO2 < 90% / central cyanosis, grunting, stridor in a calm child, or any general danger sign (unable to drink/breastfeed, lethargy/unconsciousness, convulsions)"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2) & Chest Auscultation", expected: "SpO2 < 90% indicates hypoxemia requiring oxygen; crackles, bronchial breath sounds, or reduced air entry" },
+          { test: "Chest X-Ray & CBC (when persistent or failing treatment)", expected: "Lobar/patchy consolidation or pleural effusion; leukocytosis/leukopenia in complicated cases" }
+        ],
+        firstLine: "Admit + give O2 via nasal prongs (1–2 L/min; 0.5 L/min young infant) if SpO2 < 90% + Ampicillin (50 mg/kg IV/IM q6h) or Benzylpenicillin (50,000 U/kg IV/IM q6h) PLUS Gentamicin (7.5 mg/kg IV/IM once daily) for at least 5 days (Route: IV/IM/Inhalation • Duration: >= 5 days).",
+        secondLine: "If no improvement after 48h on Ampicillin/Gentamicin: switch to Ceftriaxone IV/IM (80 mg/kg once daily) and evaluate for staphylococcal pneumonia (add Cloxacillin 50 mg/kg IV/IM q6h or Vancomycin) or empyema (Route: IV/IM • Duration: 7–10+ days).",
+        surgical: "Chest tube thoracostomy / drainage if empyema or large pleural effusion is present.",
+        nutrition: "Encourage small, frequent feeds/breastfeeding; give NG feeds if tachypneic/fatigued and unable to take orally safely; avoid overhydration.",
+        nonPharm: "Keep airway clear with gentle suction if needed; monitor RR, HR, SpO2, and work of breathing every 3–6 hours."
+      },
+      {
+        section: "4.3", name: "PLEURAL EFFUSION & EMPYEMA (PNEUMONIA COMPLICATION)", page: 143,
+        symptoms: ["Persistent or worsening fever and respiratory distress despite >= 48 hours of appropriate pneumonia antibiotics", "Stony dullness to percussion, absent/markedly reduced breath sounds, and decreased chest movement on affected side"],
+        investigations: [
+          { test: "Chest X-Ray & Chest Ultrasound", expected: "Homogeneous opacity with meniscus sign / blunted costophrenic angle and mediastinal shift away if large" },
+          { test: "Diagnostic Thoracocentesis (Pleural Fluid Analysis & Culture)", expected: "Cloudy/purulent fluid in empyema; protein, glucose, cell count, Gram/ZN stain, and bacterial/TB culture" }
+        ],
+        firstLine: "Chest drainage PLUS IV Cloxacillin (50 mg/kg IV/IM q6h) or Vancomycin (20 mg/kg IV q6h) + Gentamicin (7.5 mg/kg IV/IM once daily); continue oral Cloxacillin 4x/day for total 3 weeks once improved (Route: IV/IM/PO • Duration: 3 weeks).",
+        secondLine: "If fever/illness persists despite drainage and antibiotics: test for HIV and evaluate/trial anti-TB therapy; tailor antibiotics to culture/sensitivity (Route: IV/PO • Duration: Per etiology).",
+        surgical: "Intercostal chest tube drainage (or repeat thoracocentesis 2–3x if small/re-accumulating); surgical decortication if loculated empyema fails drainage.",
+        nutrition: "High-calorie, high-protein diet and adequate hydration.",
+        nonPharm: "Maintain underwater-seal drainage bottle below chest level; monitor daily drainage volume and lung re-expansion."
+      },
+      {
+        section: "4.3", name: "LUNG ABSCESS", page: 144,
+        symptoms: ["Persistent spiking fever, productive cough with foul-smelling sputum/hemoptysis, chest pain, and weight loss following pneumonia or aspiration"],
+        investigations: [
+          { test: "Chest X-Ray / Chest Ultrasound or CT & Sputum/Blood Culture", expected: "Thick-walled pulmonary cavity with or without an air-fluid level" }
+        ],
+        firstLine: "IV Cloxacillin (50 mg/kg q6h) + Gentamicin (7.5 mg/kg once daily) + Metronidazole (7.5 mg/kg IV/PO q8h) for anaerobic/staphylococcal coverage, transitioning to oral therapy for 3–4 weeks once afebrile/improving (Route: IV then PO • Duration: 3–4 weeks).",
+        secondLine: "Adjust antibiotics per culture/sensitivity; evaluate for TB or foreign body if non-resolving (Route: IV/PO • Duration: Per etiology).",
+        surgical: "Percutaneous ultrasound/CT-guided drainage or surgical resection if large peripheral abscess fails medical therapy or ruptures.",
+        nutrition: "High-protein, high-calorie diet to support recovery.",
+        nonPharm: "Postural drainage/chest physiotherapy as tolerated; monitor fever and CXR resolution."
+      },
+      {
+        section: "4.3", name: "PNEUMOTHORAX IN CHILDREN", page: 145,
+        symptoms: ["Sudden onset or acute worsening of severe respiratory distress, chest pain, unilateral chest bulging with reduced movement, hyper-resonance to percussion, absent breath sounds, and tracheal/mediastinal shift to opposite side (tension pneumothorax)"],
+        investigations: [
+          { test: "Clinical Emergency Exam & Chest X-Ray (Do Not Delay if Tension Pneumothorax)", expected: "Hyper-lucent hemithorax without peripheral lung markings, collapsed lung edge, and contralateral mediastinal shift" }
+        ],
+        firstLine: "Give 100% O2 + immediate needle thoracocentesis (2nd intercostal space mid-clavicular line above rib) if tension pneumothorax, followed immediately by intercostal chest tube insertion connected to underwater-seal drainage (Route: Procedural/Inhalation • Duration: Until air leak stops & lung re-expands).",
+        secondLine: "Treat underlying pneumonia/staphylococcal infection with IV Cloxacillin + Gentamicin if secondary to necrotizing pneumonia (Route: IV • Duration: Per underlying cause).",
+        surgical: "Intercostal chest drain insertion; surgical consultation if persistent bronchopleural air leak > 5–7 days.",
+        nutrition: "Supportive hydration and nutrition once stabilized.",
+        nonPharm: "Never clamp a bubbling chest drain; keep underwater-seal bottle upright below chest level and confirm re-expansion on CXR before removal."
+      },
+      {
+        section: "4.4", name: "COUGH OR COLD (COMMON COLD / VIRAL URI)", page: 146,
+        symptoms: ["Cough, rhinorrhea/nasal congestion, or mild sore throat/low-grade fever without fast breathing or chest indrawing", "No danger signs, stridor, or wheeze"],
+        investigations: [
+          { test: "Clinical Assessment (Respiratory Rate & Danger Signs)", expected: "Normal respiratory rate for age and absence of chest indrawing or hypoxia" }
+        ],
+        firstLine: "No antibiotics required; soothe throat and relieve cough safely with home remedies (e.g., warm fluids, honey if age > 1 year) and saline nasal drops/suction for blocked nose (Route: PO/Nasal • Duration: 3–7 days symptomatic).",
+        secondLine: "Reassess if symptoms persist > 10–14 days without improvement, worsen after initial improvement, or develop fast breathing/ear pain/fever.",
+        surgical: "Not applicable.",
+        nutrition: "Continue regular breastfeeding/feeding and extra fluids to keep secretions thin.",
+        nonPharm: "Advise caregiver on home care, clear nasal passages before feeds, and return immediately if fast breathing or danger signs appear; avoid OTC cough/cold medicines in young children."
+      },
+      {
+        section: "4.5", name: "ACUTE BRONCHIOLITIS", page: 148,
+        symptoms: ["First episode of wheeze/crackles in an infant (typically < 12–24 months) following 1–3 days of viral coryza/cough", "Tachypnea, hyperinflated chest, subcostal/intercostal indrawing, prolonged expiration, and poor feeding"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2) & Clinical Assessment", expected: "SpO2 < 90% indicates hypoxemia requiring oxygen; CXR only if severe/atypical (shows hyperinflation/peribronchial thickening)" }
+        ],
+        firstLine: "Supportive care: give O2 via nasal prongs (0.5–1 L/min) if SpO2 < 90% or severe distress + gentle nasal saline drops/suction before feeds + maintain hydration (Route: Inhalation/Nasal • Duration: Until SpO2 >= 90% & feeding well).",
+        secondLine: "Trial of inhaled Salbutamol may be attempted if strong family history of asthma/atopy, continuing ONLY if clear objective improvement occurs; avoid routine antibiotics or systemic steroids (Route: Inhaled • Duration: Supportive).",
+        surgical: "Not applicable.",
+        nutrition: "Small, frequent breastfeeds/feeds; give expressed breast milk or fluids via NG tube (or cautious IV maintenance) if severe tachypnea prevents safe oral feeding.",
+        nonPharm: "Monitor for apnea (especially in infants < 2–3 months or preterm) and worsening respiratory fatigue."
+      },
+      {
+        section: "4.5", name: "ACUTE ASTHMA EXACERBATION IN CHILDREN", page: 152,
+        symptoms: ["Recurrent episodes of audible expiratory wheeze, cough, shortness of breath, chest tightness, and prolonged expiration", "Severe/life-threatening signs: inability to speak/feed, cyanosis, SpO2 < 90%, silent chest, exhaustion, or drowsy/confused"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2) & Peak Expiratory Flow (if > 5 yrs)", expected: "SpO2 < 90% indicates severe hypoxia; rapid bronchodilator response confirms reversible airway obstruction" }
+        ],
+        firstLine: "Give O2 if SpO2 < 90% + inhaled Salbutamol (MDI via spacer 2–6 puffs or nebulized 2.5 mg [<5 yr] / 5 mg [>=5 yr]) every 20 min for up to 3 doses in 1st hour + oral Prednisolone 1–2 mg/kg/day (max 40 mg) for 3–5 days (or IV Hydrocortisone 4 mg/kg q6h if unable to take PO) (Route: Inhaled/PO/IV • Duration: Acute & 3–5d steroid).",
+        secondLine: "For severe refractory asthma: add inhaled Ipratropium bromide (250 mcg nebulized q20min x 3) + IV Magnesium Sulfate (40–50 mg/kg over 20 min) or IV Aminophylline loading/infusion under close cardiac/respiratory monitoring (Route: Inhaled/IV • Duration: Acute).",
+        surgical: "Not applicable.",
+        nutrition: "Maintain adequate oral or IV hydration; resume normal diet once respiratory distress settles.",
+        nonPharm: "Teach proper inhaler + spacer technique before discharge and provide a written asthma action plan and trigger avoidance counseling."
+      },
+      {
+        section: "4.6", name: "VIRAL CROUP (ACUTE LARYNGOTRACHEOBRONCHITIS)", page: 161,
+        symptoms: ["Inspiratory stridor, seal-like barking cough, and hoarseness following 1–2 days of mild viral URI symptoms", "Severe croup: stridor at rest, marked suprasternal/intercostal indrawing, agitation or lethargy, and SpO2 <= 90%"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2) & Clinical Croup Severity Assessment", expected: "SpO2 <= 90% or stridor at rest with chest indrawing indicates severe croup (do NOT agitate child with tongue depressor)" }
+        ],
+        firstLine: "Single dose Dexamethasone 0.6 mg/kg IM/PO (or Prednisolone 1–2 mg/kg PO, or nebulized Budesonide 2 mg) + keep child calm in mother's lap + humidified air/O2 if SpO2 <= 90% (Route: PO/IM/Inhalation • Duration: Single dose steroid).",
+        secondLine: "For severe croup with stridor at rest/distress: give nebulized Adrenaline (2 mL of 1:1000 solution) and observe for at least 2–4 hours for rebound obstruction; prepare for intubation/tracheostomy if worsening (Route: Nebulized • Duration: Acute).",
+        surgical: "Emergency endotracheal intubation or tracheostomy if progressive upper airway obstruction/exhaustion occurs.",
+        nutrition: "Encourage oral fluids/breastfeeding once calm and breathing improves; IV fluids if severe distress.",
+        nonPharm: "Keep child calm and close to nursing station; avoid unnecessary painful procedures or throat examination."
+      },
+      {
+        section: "4.6", name: "DIPHTHERIA (PHARYNGEAL / LARYNGEAL)", page: 164,
+        symptoms: ["Sore throat, low-grade fever, greyish-white tightly adherent pseudomembrane on tonsils/pharynx/larynx that bleeds if scraped", "'Bull neck' (cervical lymphadenopathy and soft-tissue edema), blood-stained nasal discharge, or inspiratory stridor"],
+        investigations: [
+          { test: "Clinical Throat Exam (Gently) & Throat/Nasopharyngeal Swab Culture", expected: "Adherent grey pseudomembrane; do not delay antitoxin/antibiotics while awaiting Corynebacterium diphtheriae culture" }
+        ],
+        firstLine: "Diphtheria Antitoxin (DAT) 40,000 units IM/IV immediately (after intradermal hypersensitivity test) PLUS Procaine Penicillin 50,000 units/kg IM once daily (or Erythromycin 12.5 mg/kg PO/IV q6h) for 7–14 days (Route: IM/IV/PO • Duration: 7–14 days).",
+        secondLine: "Household/close contacts: booster toxoid if immunized, or single-dose Benzathine Penicillin IM (600,000 U <= 5 yr; 1,200,000 U > 5 yr) + diphtheria toxoid if unimmunized, and observe daily for 5 days (Route: IM • Duration: Contact prophylaxis).",
+        surgical: "Emergency tracheostomy (preferred over intubation to avoid dislodging membrane) if laryngeal airway obstruction develops.",
+        nutrition: "Give soft/liquid feeds or NG feeds if swallowing is painful or palatal paralysis occurs.",
+        nonPharm: "Isolate child in a separate room nursed by immunized staff; monitor ECG/heart rate for myocarditis and neurological weakness for 2–7 weeks."
+      },
+      {
+        section: "4.6", name: "ACUTE EPIGLOTTITIS", page: 167,
+        symptoms: ["Rapidly progressive high fever, toxic/'septic' appearance, severe sore throat, dysphagia, drooling saliva, muffled voice, soft inspiratory stridor, and sitting upright leaning forward ('tripod' position)"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2) & Safe Airway Readiness (NO Tongue Depressor Exam)", expected: "Visualizing throat with tongue depressor can trigger fatal sudden laryngospasm/airway arrest" }
+        ],
+        firstLine: "Keep child calm upright in mother's arms + humidified O2 + urgent airway team mobilization + Ceftriaxone 80 mg/kg IV once daily (or Cefotaxime 50 mg/kg IV q8h) for 5 days (Route: IV/Inhalation • Duration: 5 days).",
+        secondLine: "Avoid nasal prongs/catheters or IV cannulation attempts before airway is secured if agitation threatens sudden airway obstruction (Route: IV/Airway • Duration: Acute).",
+        surgical: "Immediate controlled endotracheal intubation in theater/ICU or emergency tracheostomy by experienced surgeon/anesthetist.",
+        nutrition: "Keep strictly NPO until airway is secured and acute edema subsides; maintain IV fluids.",
+        nonPharm: "Never lay child flat or force throat examination; keep resuscitation/tracheostomy tray at bedside."
+      },
+      {
+        section: "4.6", name: "ANAPHYLAXIS (ACUTE SEVERE ALLERGIC REACTION)", page: 169,
+        symptoms: ["Sudden onset after allergen exposure (drug, food, insect sting, vaccine, antivenom) of airway swelling/stridor, wheeze/bronchospasm, or hypotension/shock", "Often accompanied by generalized urticaria, angioedema (swollen lips/face/eyelids), flushing, or abdominal cramps/vomiting"],
+        investigations: [
+          { test: "Clinical Recognition & Vital Signs (BP, HR, RR, SpO2)", expected: "Immediate clinical diagnosis—never delay Epinephrine for lab tests" }
+        ],
+        firstLine: "Stop suspected allergen + lay flat with legs elevated (if hypotensive) + Epinephrine (Adrenaline) 0.01 mg/kg (0.15 mL of 1:1000 for <6 yr; 0.3 mL for >=6 yr) IM into anterolateral thigh immediately (repeat every 5–15 min if needed) + 100% O2 + Normal Saline or Ringer's Lactate 20 mL/kg IV rapid bolus (Route: IM/IV/Inhalation • Duration: Immediate).",
+        secondLine: "Give Hydrocortisone 4 mg/kg IV/IM (or Prednisolone 1–2 mg/kg PO) + Chlorpheniramine 0.25 mg/kg IM/IV/PO + nebulized Salbutamol if bronchospasm persists (Route: IV/IM/PO/Nebulized • Duration: 24–48h).",
+        surgical: "Emergency intubation or cricothyroidotomy/tracheostomy if severe laryngeal edema obstructs airway.",
+        nutrition: "Keep NPO until airway and blood pressure stabilize.",
+        nonPharm: "Observe for at least 6–24 hours for biphasic anaphylaxis; document allergy clearly and counsel family on strict avoidance."
+      },
+      {
+        section: "4.7.1", name: "PERTUSSIS (WHOOPING COUGH)", page: 173,
+        symptoms: ["Severe cough > 2 weeks with paroxysms followed by inspiratory 'whoop', post-tussive vomiting, subconjunctival hemorrhage, or unimmunized status", "Young infants may have apnea or cyanosis instead of whoop; admit infants <6 mo or any child with pneumonia, convulsions, dehydration, SAM, or prolonged apnea/cyanosis"],
+        investigations: [
+          { test: "Clinical Diagnosis & Pulse Oximetry / Chest Exam", expected: "Paroxysmal cough with whoop/vomiting/subconjunctival hemorrhage; SpO2 <90% or tachypnea between bouts suggests hypoxia/pneumonia" }
+        ],
+        firstLine: "Oral Erythromycin (12.5 mg/kg 4x/day for 10 days) OR Azithromycin (10 mg/kg day 1 [max 500 mg], then 5 mg/kg once daily x 4 days [max 250 mg]); give O2 via nasal prongs (1–2 L/min; 0.5 L/min young infant) for apnea/cyanosis/SpO2 <90% (Route: PO/Inhalation • Duration: 5–10 days).",
+        secondLine: "If secondary pneumonia develops: parenteral Ampicillin or Benzylpenicillin x 5 days (or Azithromycin x 5 days) + severe pneumonia care; if convulsion >2 min: anticonvulsant (diazepam/paraldehyde) (Route: IV/IM/PO/Rectal • Duration: 5 days).",
+        surgical: "Do not treat umbilical/inguinal hernias caused by coughing unless bowel obstruction signs occur; refer after acute phase.",
+        nutrition: "Small frequent feeds or NG feeds if weight loss/poor intake; IV maintenance fluids if respiratory distress/aspiration risk.",
+        nonPharm: "Avoid cough triggers (suction, throat exam, NG tube when avoidable); no cough suppressants/sedatives/antihistamines; give household contacts Erythromycin 12.5 mg/kg PO 4x/day x 14 days and update DPT."
+      },
+      {
+        section: "4.7.2", name: "TUBERCULOSIS IN CHILDREN (PULMONARY, EXTRAPULMONARY & MDR-TB)", page: 177,
+        symptoms: ["Unexplained weight loss or failure to grow, unexplained fever (>2 wks), chronic cough (>3 wks), or household/close TB contact", "Exam/EPTB signs: non-tender cervical lymph nodes/abscess, chest fluid/crackles, subacute meningitis with lymphocytic CSF, abdominal swelling/ascites, or bone/joint/spine deformity"],
+        investigations: [
+          { test: "Xpert MTB/RIF, ZN Smear & Mycobacterial Culture (Sputum, 3 Early-Morning Gastric Aspirates, CSF, Pleural/Ascitic Fluid)", expected: "Confirms M. tuberculosis and detects rifampicin resistance (initial test in suspected MDR-TB or HIV-associated TB)" },
+          { test: "Chest X-Ray, PPD / Mantoux Skin Test & Routine HIV Test", expected: "CXR: miliary pattern, persistent infiltrate/consolidation, effusion, or primary complex; PPD >10 mm suggestive (may be negative in HIV/miliary/SAM/recent measles)" }
+        ],
+        firstLine: "Daily four-drug regimen (HRZE: Isoniazid 10 [10–15] mg/kg max 300 mg, Rifampicin 15 [15–20] mg/kg max 600 mg, Pyrazinamide 25 [20–30] mg/kg, Ethambutol 20 [20–30] mg/kg) for 2 months followed by HR for 4 months (9–12 months for disseminated TB or TB meningitis) under DOT + Pyridoxine if malnourished/HIV/breastfeeding (Route: PO • Duration: 6–12 months daily).",
+        secondLine: "MDR-TB: fluoroquinolone and second-line TB drugs via MDR-TB program; household contacts <5 yr without active TB: INH preventive therapy 10 mg/kg/day (range 7–15, max 300 mg/day) for 6 months (Route: PO • Duration: 6 mo IPT / per MDR protocol).",
+        surgical: "Surgical/orthopedic/neurosurgical evaluation for complications (e.g., spinal deformity, abscess, hydrocephalus) as indicated.",
+        nutrition: "Nutritional counseling and close daily/regular weight monitoring for recovery.",
+        nonPharm: "Notify district health authorities; screen household/school contacts; avoid streptomycin in children when possible; active follow-up to prevent default."
+      },
+      {
+        section: "4.7.3", name: "FOREIGN BODY ASPIRATION (CHOKING CHILD)", page: 184,
+        symptoms: ["Sudden choking, coughing, or wheezing; or persistent wheeze, chronic cough, or non-resolving segmental/lobar pneumonia (often <4 yrs)", "Unilateral wheeze, decreased breath sounds with dullness or hyper-resonance, or trachea/apex deviation"],
+        investigations: [
+          { test: "Expiration Chest X-Ray & Airway Check (Look, Listen, Feel)", expected: "Area of hyperinflation/air trapping or lung collapse, mediastinal shift away from affected side, or radio-opaque foreign body" }
+        ],
+        firstLine: "Infant: 5 back slaps (head-down on arm/thigh) + 5 chest thrusts (2 fingers below nipple midline) + check mouth for visible object; repeat sequence. Older child: 5 back slaps + up to 5 Heimlich abdominal thrusts + check mouth; bag-mask ventilation if unconscious/unsuccessful (Route: Airway/Maneuvers • Duration: Immediate).",
+        secondLine: "If pneumonia evidence is present: begin Ampicillin and Gentamicin as for severe pneumonia; refer for bronchoscopy if suspected or unconfirmed (Route: IV/IM/Bronchoscopy • Duration: Immediate/5d).",
+        surgical: "Bronchoscopy (laryngoscopy with forceps or rigid bronchoscopy) to remove foreign body; emergency tracheostomy if large laryngeal object causes asphyxia.",
+        nutrition: "Resume feeding once airway is patent and child is stabilized.",
+        nonPharm: "Never do blind finger sweep; keep small nuts/seeds/objects out of reach of young children."
+      },
+      {
+        section: "4.8", name: "HEART FAILURE IN CHILDREN", page: 185,
+        symptoms: ["Tachypnea, tachycardia, labored breathing/dyspnea on feeding or exertion, and cardiomegaly", "Tender hepatomegaly (enlarged liver), raised JVP, periorbital/peripheral edema, poor weight gain, or sweating on forehead during feeds"],
+        investigations: [
+          { test: "Chest X-Ray, Pulse Oximetry & ECG", expected: "Cardiomegaly (cardiothoracic ratio > 0.5–0.6) and pulmonary congestion/edema; SpO2 check" },
+          { test: "Echocardiography & Blood Glucose / Hb / Electrolytes", expected: "Identifies underlying congenital heart disease, rheumatic carditis, or cardiomyopathy; rules out severe anemia/hypoglycemia" }
+        ],
+        firstLine: "Prop child up (semi-sitting/45°), give O2 if SpO2 < 90% or distress, and give Furosemide (1 mg/kg IV/PO initially; repeat/titrate per response) to relieve volume overload (Route: IV/PO • Duration: Acute & tapered/titrated).",
+        secondLine: "Treat underlying cause (e.g., antibiotics/anti-inflammatory for rheumatic carditis, correction of severe anemia or hypertension) and consider Digoxin or ACE inhibitor under specialist guidance if indicated (Route: PO/IV • Duration: Per etiology).",
+        surgical: "Cardiology/cardiothoracic surgery referral for structural congenital heart defects or severe valvular disease.",
+        nutrition: "Give small, frequent feeds (or NG feeds if fatigued) with high-calorie density; restrict excess sodium/fluid intake as advised.",
+        nonPharm: "Minimize crying/agitation and exertion; monitor weight daily, fluid balance, HR, RR, BP, liver size, and serum electrolytes."
+      },
+      {
+        section: "5.2", name: "ACUTE WATERY DIARRHOEA: NO DEHYDRATION (PLAN A)", page: 191,
+        symptoms: ["Passage of >= 3 loose or watery stools per day (< 14 days) in an alert child with normal eyes, drinks normally (not thirsty), and immediate skin pinch recoil"],
+        investigations: [
+          { test: "Hydration Status Assessment", expected: "Fewer than 2 signs of Some or Severe dehydration" }
+        ],
+        firstLine: "Treat at home on Plan A: give extra fluids (ORS, breast milk, soup, clean water) after every loose stool (50–100 mL if < 2 yr; 100–200 mL if >= 2 yr) PLUS oral Zinc sulfate for 10–14 days (10 mg/day if <= 6 mo; 20 mg/day if > 6 mo) (Route: PO • Duration: 10–14 days Zinc).",
+        secondLine: "If vomiting occurs, wait 10 minutes then continue giving ORS more slowly (1 teaspoon every 2–3 minutes) (Route: PO • Duration: Until diarrhea stops).",
+        surgical: "Not applicable.",
+        nutrition: "Continue exclusive/frequent breastfeeding and give age-appropriate nutrient-rich meals; offer an extra meal daily for 2 weeks after recovery.",
+        nonPharm: "Teach caregiver the 4 rules of home treatment (extra fluids, zinc, continue feeding, when to return immediately if unable to drink, blood in stool, fever, or worsening)."
+      },
+      {
+        section: "5.2", name: "ACUTE DIARRHOEA WITH SOME DEHYDRATION (PLAN B)", page: 193,
+        symptoms: ["Passage of >= 3 loose stools/day with >= 2 of the following: restless/irritable, sunken eyes, drinks eagerly/thirsty, skin pinch goes back slowly (< 2 seconds)"],
+        investigations: [
+          { test: "Hydration Reassessment at 4 Hours & Weight Check", expected: "Confirms resolution of dehydration signs or need for continued Plan B / escalation to Plan C" }
+        ],
+        firstLine: "Treat in clinic on Plan B: give 75 mL/kg of ORS over 4 hours (or approximate by weight/age) PLUS Zinc sulfate for 10–14 days (10 mg/day <= 6 mo; 20 mg/day > 6 mo) (Route: PO • Duration: 4 hours ORS + 10–14d Zinc).",
+        secondLine: "If child vomits, wait 10 min and resume slowly; if eyelids become puffy, stop ORS and give plain water/breast milk; reassess at 4h and shift to Plan A if hydrated or Plan C if severe dehydration develops (Route: PO/NG • Duration: Reassess at 4h).",
+        surgical: "Not applicable.",
+        nutrition: "Continue breastfeeding throughout Plan B; resume age-appropriate food after 4-hour rehydration period.",
+        nonPharm: "Show mother how to mix and give ORS and provide 2 extra packets for home Plan A continuation."
+      },
+      {
+        section: "5.2", name: "ACUTE DIARRHOEA WITH SEVERE DEHYDRATION (PLAN C)", page: 195,
+        symptoms: ["Passage of >= 3 loose stools/day with >= 2 of the following: lethargic or unconscious, sunken eyes, unable to drink or drinking poorly, skin pinch goes back very slowly (>= 2 seconds)"],
+        investigations: [
+          { test: "Blood Glucose, Electrolytes & Frequent Hydration Monitoring", expected: "Detects hypoglycemia or electrolyte imbalance; reassess every 15–30 minutes until strong radial pulse returns" }
+        ],
+        firstLine: "Plan C: infuse IV Ringer's Lactate (or Normal Saline) 100 mL/kg total—Infants < 12 mo: 30 mL/kg in 1 hour (30 min if shock/radial pulse weak) then 70 mL/kg over 5 hours; Children >= 12 mo: 30 mL/kg in 30 min then 70 mL/kg over 2.5 hours + give ORS (5 mL/kg/h) as soon as child can drink + Zinc for 10–14 days (Route: IV & PO • Duration: 3–6h IV + 10–14d Zinc).",
+        secondLine: "If IV access is impossible, give ORS 20 mL/kg/h for 6 hours (120 mL/kg) via NG tube (or PO if able) while arranging urgent IV access (Route: NG/PO • Duration: 6 hours).",
+        surgical: "Surgical evaluation if acute abdomen, bilious vomiting, or intussusception is suspected.",
+        nutrition: "Continue breastfeeding as soon as infant can suck safely; start feeding once rehydrated.",
+        nonPharm: "Reassess hydration at 3 hours (child) or 6 hours (infant) and choose Plan A, B, or repeat C accordingly."
+      },
+      {
+        section: "5.2", name: "CHOLERA IN CHILDREN", page: 199,
+        symptoms: ["Profuse painless watery diarrhea ('rice-water' stools) and vomiting causing rapid severe dehydration in a child > 2 years during a known cholera outbreak"],
+        investigations: [
+          { test: "Stool Culture / Rapid Cholera Dipstick (Outbreak Confirmation) & Hydration / Glucose Check", expected: "Confirms Vibrio cholerae O1/O139; monitors severe fluid/electrolyte loss and hypoglycemia" }
+        ],
+        firstLine: "Aggressive Plan C IV rehydration with Ringer's Lactate (100 mL/kg) + ORS + Zinc (20 mg/day x 10–14d) PLUS an effective oral antibiotic once vomiting stops: Azithromycin 20 mg/kg single dose, or Erythromycin 12.5 mg/kg 4x/day x 3d, or Doxycycline/Tetracycline per local susceptibility (Route: IV & PO • Duration: 1–3d antibiotic + 10–14d Zinc).",
+        secondLine: "Continue replacing ongoing profuse stool losses volume-for-volume with Ringer's Lactate/ORS until diarrhea slows (Route: IV/PO • Duration: Until diarrhea resolves).",
+        surgical: "Not applicable.",
+        nutrition: "Resume breastfeeding and soft nutrient-rich foods as soon as vomiting stops and dehydration improves.",
+        nonPharm: "Isolate/manage in cholera treatment unit with strict chlorine disinfection of stools/vomitus and handwashing."
+      },
+      {
+        section: "5.3", name: "PERSISTENT DIARRHOEA (SEVERE & NON-SEVERE)", page: 202,
+        symptoms: ["Diarrhoea (with or without blood) that begins acutely and lasts for 14 days or longer", "Severe if signs of dehydration present (requires hospital treatment); risk of malnutrition, micronutrient deficiency, or lactose/glucose malabsorption"],
+        investigations: [
+          { test: "Stool Microscopy & Culture / Stool Examination", expected: "Identifies parasitic (Giardia, E. histolytica trophozoites with RBCs) or bacterial causes" },
+          { test: "HIV Test, CBC & Electrolytes / Blood Glucose", expected: "Screens for underlying HIV/immunodeficiency, anemia, or electrolyte imbalance" }
+        ],
+        firstLine: "Assess dehydration (Plan A/B/C; use ReSoMal if SAM) + give Zinc for 10–14 days (10 mg <=6 mo; 20 mg >=6 mo) + micronutrients/vitamins; treat non-intestinal infections (pneumonia, sepsis, UTI, thrush, otitis media) or Shigella if blood in stool (Route: PO/IV • Duration: 10–14d Zinc).",
+        secondLine: "In severe persistent diarrhoea: target >=110 kcal/kg/day; try First Diet (starch + reduced milk/low lactose) for 7 days, then Second Diet (no-milk/lactose-free with reduced starch, e.g., egg/chicken + rice + oil + glucose) for 7 days if dietary failure or no weight gain; treat amoebiasis/giardiasis only when indicated (Route: PO/NG • Duration: 7d per diet trial).",
+        surgical: "Not applicable unless surgical GI complication is present.",
+        nutrition: "Continue breastfeeding; give >=110 kcal/kg/day in severe persistent diarrhoea; give an extra meal/day for 2 weeks after recovery; avoid feeding bottles.",
+        nonPharm: "Monitor daily weight, temperature, food intake, and stool frequency; counsel HIV-positive mothers on safe infant feeding/MTCT risk."
+      },
+      {
+        section: "5.4", name: "DYSENTERY (BLOODY DIARRHOEA / SHIGELLOSIS)", page: 209,
+        symptoms: ["Diarrhoea with visible blood in the stool (with or without mucus)", "Often accompanied by fever, abdominal cramps, or tenesmus; Shigella is a major treatable cause"],
+        investigations: [
+          { test: "Stool Microscopy & Culture (if available)", expected: "RBCs and pus cells/leukocytes; culture/sensitivity guides targeted therapy if no response or severe" },
+          { test: "Hydration & Blood Glucose Check", expected: "Assesses fluid deficit and rules out hypoglycemia in sick/malnourished children" }
+        ],
+        firstLine: "Give Ciprofloxacin PO (15 mg/kg twice daily for 3 days) or Ceftriaxone IV/IM (50–80 mg/kg once daily for 3–5 days if severely ill/unable to take PO; 100 mg/kg once daily x 7–10d if young infant/suspected sepsis) + treat dehydration + Zinc for 10–14 days (Route: PO/IV/IM • Duration: 3–10 days).",
+        secondLine: "If no improvement after 2 days of initial antibiotic: change to another recommended antibiotic based on local susceptibility/clinical guidance and investigate for Amoebiasis (Metronidazole if trophozoites present) or other causes (Route: PO/IV • Duration: 3–7 days).",
+        surgical: "Surgical consult if signs of perforation, peritonitis, or toxic megacolon develop.",
+        nutrition: "Continue breastfeeding and frequent nutrient-rich feeds; ensure adequate fluid intake.",
+        nonPharm: "Reassess after 48 hours for fever resolution, less blood in stool, improved appetite, and fewer stools; strict hand hygiene."
+      },
+      {
+        section: "5.4", name: "AMOEBIASIS & GIARDIASIS (INTESTINAL PROTOZOAL INFECTIONS)", page: 212,
+        symptoms: ["Amoebiasis: bloody/mucoid stools unresponsive to two Shigella antibiotics, or stool microscopy showing hematophagous Entamoeba histolytica trophozoites containing RBCs", "Giardiasis: chronic/persistent foul-smelling greasy diarrhea, bloating, flatulence, abdominal cramps, and weight loss"],
+        investigations: [
+          { test: "Fresh Stool Microscopy", expected: "E. histolytica trophozoites with ingested RBCs (amoebiasis) or Giardia lamblia trophozoites/cysts (giardiasis)" }
+        ],
+        firstLine: "Amoebiasis: Metronidazole 10 mg/kg PO 3 times daily for 5 days (7–10 days if severe intestinal/hepatic amoebiasis). Giardiasis: Metronidazole 5 mg/kg PO 3 times daily for 5 days (or Tinidazole 50 mg/kg single dose) (Route: PO • Duration: 5–10 days).",
+        secondLine: "Treat dehydration (Plan A/B/C) and give Zinc supplementation for 10–14 days alongside antiparasitic therapy (Route: PO • Duration: 10–14 days).",
+        surgical: "Surgical/ultrasound evaluation if amoebic liver abscess fails medical therapy or threatens rupture.",
+        nutrition: "High-calorie, nutritious diet and adequate oral fluids.",
+        nonPharm: "Promote safe drinking water, handwashing with soap, and proper sanitation."
+      },
+      {
+        section: "5.5", name: "INTESTINAL HELMINTHIASIS (ROUNDWORM, HOOKWORM, WHIPWORM)", page: 215,
+        symptoms: ["Abdominal discomfort, passage of adult worms (Ascaris), iron-deficiency anemia/pallor (hookworm), rectal prolapse/bloody mucoid diarrhea (Trichuris), or poor growth"],
+        investigations: [
+          { test: "Stool Microscopy for Ova/Parasites & Hemoglobin (if pallor)", expected: "Identifies Ascaris, hookworm, or Trichuris ova; Hb checks for hookworm-induced anemia" }
+        ],
+        firstLine: "Albendazole PO single dose (200 mg if age 12–23 months; 400 mg if age >= 2 years) OR Mebendazole 100 mg PO twice daily for 3 days (or 500 mg single dose) (Route: PO • Duration: Single dose or 3 days).",
+        secondLine: "If iron-deficiency anemia is present from hookworm: give oral Iron (3–6 mg/kg/day elemental iron) for 3 months (Route: PO • Duration: 3 months).",
+        surgical: "Urgent surgical review if massive Ascaris bolus causes acute intestinal or biliary obstruction.",
+        nutrition: "Iron-rich and nutrient-dense foods; promote hygiene and wearing shoes.",
+        nonPharm: "Advise biannual deworming, handwashing, and latrine use."
+      },
+      {
+        section: "6.2", name: "UNCOMPLICATED MALARIA IN CHILDREN", page: 223,
+        symptoms: ["Fever or history of fever in/from a malaria-endemic area, often with chills/rigors, headache, vomiting, or malaise", "Alert child able to drink/eat with NO severe malaria danger signs (no coma, prostration, convulsions, respiratory distress, severe anemia, jaundice, or shock)"],
+        investigations: [
+          { test: "Malaria Rapid Diagnostic Test (RDT) & Giemsa Blood Smear (Thick & Thin)", expected: "Confirms Plasmodium species (P. falciparum, P. vivax, or mixed) and parasite density" }
+        ],
+        firstLine: "P. falciparum or mixed: Artemether-Lumefantrine (AL) PO twice daily for 3 days (give 2nd dose 8h after 1st dose, then q12h). P. vivax: Chloroquine PO (10 mg base/kg days 1 & 2, 5 mg/kg day 3) or AL + Primaquine (0.25 mg/kg/day x 14 days for radical cure if >= 6 mo and non-G6PD deficient) (Route: PO • Duration: 3 days AL/CQ; 14d Primaquine).",
+        secondLine: "If vomiting within 30 minutes of dose, repeat full dose; if persistent vomiting or any severe sign develops, treat immediately as Severe Malaria (Route: PO/IV • Duration: 3 days).",
+        surgical: "Not applicable.",
+        nutrition: "Administer AL with milk or fatty food to enhance absorption; encourage fluids and regular feeding.",
+        nonPharm: "Use Paracetamol for fever >= 38.5°C; counsel on insecticide-treated bed net (ITN) use and follow-up if fever persists after 48 hours."
+      },
+      {
+        section: "6.2", name: "SEVERE MALARIA (INCLUDING CEREBRAL MALARIA & SEVERE MALARIAL ANEMIA)", page: 226,
+        symptoms: ["Confirmed/suspected malaria with >= 1 severe feature: impaired consciousness/coma (Blantyre coma score < 3), prostration, multiple convulsions (> 2 in 24h), deep/acidotic breathing, severe anemia (Hb < 5 g/dL or PCV < 15%), jaundice, hemoglobinuria ('Coca-Cola' urine), hypoglycemia, or shock"],
+        investigations: [
+          { test: "Giemsa Blood Smear / RDT, Blood Glucose, Hemoglobin / PCV & Lumbar Puncture (if comatose)", expected: "Confirms parasitemia; detects hypoglycemia (< 2.2 mmol/L), severe anemia, and excludes bacterial meningitis in coma" }
+        ],
+        firstLine: "Artesunate IV/IM (2.4 mg/kg [3.0 mg/kg if < 20 kg] at 0, 12, and 24 hours, then once daily for at least 24h until able to tolerate PO, followed by full 3-day course of Artemether-Lumefantrine) + treat hypoglycemia (5 mL/kg 10% glucose IV) and convulsions (Route: IV/IM then PO • Duration: >= 24h IV + 3d AL).",
+        secondLine: "If Artesunate unavailable: Artemether IM (3.2 mg/kg loading then 1.6 mg/kg/day) or Quinine IV; if severe malarial anemia (Hb < 5 g/dL or respiratory distress/heart failure): transfuse packed RBCs (10 mL/kg) or whole blood (20 mL/kg) slowly over 3–4 hours (Route: IV/IM • Duration: Until PO tolerated then AL).",
+        surgical: "Not applicable unless splenic rupture occurs.",
+        nutrition: "Treat hypoglycemia promptly; start NG/oral feeds once conscious and convulsions controlled.",
+        nonPharm: "Nurse unconscious child on side; monitor Blantyre coma score, blood glucose, Hb, urine output, and convulsions closely."
+      },
+      {
+        section: "6.3", name: "ACUTE BACTERIAL MENINGITIS (INCLUDING EPIDEMIC MENINGOCOCCAL)", page: 235,
+        symptoms: ["Acute fever with neck stiffness, bulging anterior fontanelle (in infants), altered mental state/lethargy/coma, convulsions, photophobia, or petechial/purpuric rash (meningococcemia)"],
+        investigations: [
+          { test: "Lumbar Puncture (CSF Cell Count, Glucose, Protein, Gram Stain & Culture)", expected: "Cloudy/turbid CSF, elevated WBC (> 100/mm3, neutrophil-predominant), low CSF glucose (< 40 mg/dL or < 50% blood glucose), high protein (> 1.0 g/L); defer LP if signs of raised ICP/herniation" },
+          { test: "Blood Glucose, Blood Culture & Malaria Smear (if endemic)", expected: "Paired blood glucose; rules out bacteremia or cerebral malaria" }
+        ],
+        firstLine: "Ceftriaxone IV (100 mg/kg/day once daily or divided q12h for 10 days; or 5 days in confirmed meningococcal epidemic in children >= 2–5 yr, or oily Chloramphenicol 100 mg/kg IM stat) OR Crystalline Penicillin + Chloramphenicol + Dexamethasone (0.15 mg/kg IV q6h x 48h, given before/with 1st antibiotic dose) (Route: IV/IM • Duration: 5–14 days).",
+        secondLine: "Manage seizures (Diazepam/Lorazepam, Phenobarbital); control high fever (>= 39°C) with Paracetamol; give 2/3 daily maintenance fluids watching for SIADH/fluid overload; give Ciprofloxacin single dose prophylaxis to close meningococcal contacts (Route: IV/PO • Duration: Acute/per protocol).",
+        surgical: "Neurosurgical review if signs of raised ICP with herniation risk, hydrocephalus, or subdural effusion/empyema.",
+        nutrition: "Keep NPO initially if coma/frequent seizures; start IV maintenance carefully and feed via NG tube once safe.",
+        nonPharm: "Nurse on side/turn q2h if unconscious; measure head circumference daily in infants; arrange hearing screening 1 month post-discharge."
+      },
+      {
+        section: "6.3", name: "TUBERCULOUS MENINGITIS (TB MENINGITIS)", page: 238,
+        symptoms: ["Subacute/gradual onset (> 7–14 days) of persistent fever, headache, vomiting, irritability/apathy progressing to neck stiffness, cranial nerve palsies, convulsions, and coma", "History of close TB contact, positive CXR, or HIV infection"],
+        investigations: [
+          { test: "Lumbar Puncture (CSF Cell Count, Protein, Glucose, Xpert MTB/RIF & ZN/Culture)", expected: "Clear/xanthochromic CSF, lymphocytic WBC (10–500/mm3), markedly elevated protein (0.8–4.0 g/L), very low glucose (< 1.5 mmol/L)" },
+          { test: "Chest X-Ray, PPD Skin Test & HIV Test", expected: "Miliary/pulmonary TB changes on CXR; screens for HIV co-infection" }
+        ],
+        firstLine: "Anti-TB therapy for 12 months: HRZE (Isoniazid 10 mg/kg, Rifampicin 15 mg/kg, Pyrazinamide 25 mg/kg, Ethambutol 20 mg/kg) daily for 2 months, followed by HR daily for 10 months PLUS Prednisolone 2 mg/kg/day PO (max 60 mg) for 4 weeks then tapered over 2–3 weeks + Pyridoxine (Route: PO • Duration: 12 months).",
+        secondLine: "Manage raised ICP, convulsions, and hyponatremia supportively; evaluate for MDR-TB if rifampicin resistance detected on Xpert (Route: PO/IV • Duration: Per MDR protocol).",
+        surgical: "Neurosurgical referral for ventriculoperitoneal (VP) shunt if obstructive hydrocephalus develops.",
+        nutrition: "NG tube feeding during coma/dysphagia with high-calorie nutrition.",
+        nonPharm: "Monitor consciousness, pupils, head circumference, and cranial nerves daily."
+      },
+      {
+        section: "6.3", name: "CRYPTOCOCCAL MENINGITIS (IN HIV-INFECTED CHILDREN)", page: 240,
+        symptoms: ["Subacute headache, fever, nausea/vomiting, visual changes, neck stiffness, or altered mental status in an immunosuppressed/HIV-infected child"],
+        investigations: [
+          { test: "Lumbar Puncture (Opening Pressure, CSF Cryptococcal Antigen [CrAg] & India Ink)", expected: "Markedly elevated opening pressure, positive CSF CrAg or encapsulated budding yeasts on India ink, mild lymphocytic pleocytosis" }
+        ],
+        firstLine: "Induction (2 weeks): Amphotericin B deoxycholate (0.7–1 mg/kg/day IV) + Fluconazole (12 mg/kg/day PO, max 800 mg) [or high-dose Fluconazole 12 mg/kg/day if Amphotericin unavailable], followed by Consolidation (8 weeks): Fluconazole 6 mg/kg/day PO, then Maintenance: Fluconazole 3–6 mg/kg/day until immune reconstitution (Route: IV then PO • Duration: 10 wks induction/consolidation + maintenance).",
+        secondLine: "Perform therapeutic serial lumbar punctures to relieve raised intracranial pressure (> 25 cm H2O); delay ART initiation by 4–6 weeks to prevent fatal IRIS (Route: Procedural/PO • Duration: Until ICP normalizes).",
+        surgical: "Neurosurgical shunt if refractory raised ICP persists despite serial therapeutic LPs.",
+        nutrition: "Maintain hydration and electrolyte balance (supplement potassium and magnesium during Amphotericin B therapy).",
+        nonPharm: "Monitor renal function, serum potassium/magnesium, and CBC twice weekly during Amphotericin B."
+      },
+      {
+        section: "6.3", name: "ACUTE VIRAL ENCEPHALITIS", page: 242,
+        symptoms: ["Acute fever with early altered consciousness, confusion, behavioral change, convulsions, or focal neurological deficits (with minimal or absent meningismus)"],
+        investigations: [
+          { test: "Lumbar Puncture (CSF Analysis), Blood Glucose & Malaria Smear", expected: "Clear CSF with mild lymphocytic pleocytosis, normal glucose, normal/mildly raised protein; rules out bacterial meningitis and cerebral malaria" }
+        ],
+        firstLine: "Supportive neuroprotective care (airway, O2, anticonvulsants, fever control with Paracetamol, careful fluid balance) + IV Acyclovir (10–20 mg/kg IV q8h for 14–21 days) if Herpes Simplex Encephalitis is suspected (Route: IV/PO • Duration: 14–21 days if HSV).",
+        secondLine: "Do NOT give Dexamethasone routinely in viral encephalitis/cerebral malaria; cover empirically with Ceftriaxone until bacterial meningitis is excluded (Route: IV • Duration: Per diagnosis).",
+        surgical: "Not applicable.",
+        nutrition: "NG feeding once stabilized if swallowing is impaired.",
+        nonPharm: "Nurse unconscious child on side, turn q2h, and monitor GCS, pupils, and seizures."
+      },
+      {
+        section: "6.4", name: "MEASLES (UNCOMPLICATED & COMPLICATED)", page: 244,
+        symptoms: ["Fever and generalized maculopapular rash (starting behind ears/face and spreading downward) plus cough, coryza (runny nose), or conjunctivitis", "Complications: pneumonia, croup, otitis media, severe diarrhea/dehydration, mouth ulcers, corneal clouding/keratomalacia, or encephalitis"],
+        investigations: [
+          { test: "Clinical Diagnosis & Measles-Specific IgM / Surveillance Reporting", expected: "Characteristic rash + cough/coryza/conjunctivitis; report suspected case per public health surveillance" },
+          { test: "SpO2, Eye Exam & Blood Glucose / CXR (if complicated)", expected: "Identifies hypoxia, Bitot's spots/corneal ulceration, pneumonia, or dehydration" }
+        ],
+        firstLine: "Give Vitamin A PO once daily for 2 days (50,000 IU if < 6 mo; 100,000 IU if 6–11 mo; 200,000 IU if >= 12 mo) + treat complications (antibiotics for pneumonia/otitis/dysentery, fluids for dehydration) (Route: PO/IV • Duration: 2 days Vitamin A).",
+        secondLine: "If eye/corneal signs or severe malnutrition with measles: give a 3rd dose of Vitamin A 2–4 weeks later; apply tetracycline eye ointment if purulent eye discharge/corneal involvement (Route: PO/Topical • Duration: Additional dose & eye care).",
+        surgical: "Ophthalmology referral for severe corneal ulceration/threatened perforation.",
+        nutrition: "High-energy, nutrient-dense feeds and extra fluids; treat mouth ulcers with gentian violet/hygiene so child can eat and drink.",
+        nonPharm: "Isolate child in hospital to prevent nosocomial spread; keep eyes clean and check vision/cornea daily."
+      },
+      {
+        section: "6.5", name: "SEPTICAEMIA (PEDIATRIC SEPSIS)", page: 249,
+        symptoms: ["Fever or hypothermia (< 36°C) with signs of systemic illness and organ hypoperfusion/dysfunction", "Fast breathing, tachycardia, lethargy/irritability, poor perfusion/capillary refill >= 3s, or petechiae/purpura"],
+        investigations: [
+          { test: "Blood Culture, CBC & Blood Glucose / Lactate", expected: "Identifies bacteremia; leukocytosis/leukopenia/thrombocytopenia; detects hypoglycemia or lactic acidosis" },
+          { test: "Urinalysis / CSF / CXR (guided by clinical focus)", expected: "Pinpoints source of sepsis (UTI, meningitis, pneumonia)" }
+        ],
+        firstLine: "Give O2 if hypoxemic, correct hypoglycemia, give cautious fluid resuscitation for shock, and start broad-spectrum IV antibiotics immediately (e.g., Ampicillin + Gentamicin or Ceftriaxone IV) (Route: IV • Duration: 7–10+ days).",
+        secondLine: "Escalate or narrow antimicrobials based on blood culture/susceptibility and clinical response (e.g., add anti-staphylococcal or broader gram-negative coverage if warranted) (Route: IV • Duration: Per organism & response).",
+        surgical: "Drainage or debridement of any localized focus (e.g., abscess, septic arthritis, infected line).",
+        nutrition: "Maintain euglycemia and provide nutritional support once hemodynamically stable.",
+        nonPharm: "Frequent monitoring of vital signs, perfusion, urine output, mental status, and response within 48 hours."
+      },
+      {
+        section: "6.6", name: "TYPHOID FEVER", page: 252,
+        symptoms: ["Stepwise or sustained high fever, headache, abdominal pain/distension, malaise, and constipation or diarrhea", "May have relative bradycardia, coated tongue, or hepatosplenomegaly"],
+        investigations: [
+          { test: "Blood Culture (1st week) / Stool Culture & CBC", expected: "Confirms Salmonella Typhi; CBC often shows normal/low WBC or eosinopenia" },
+          { test: "Clinical / Rapid Diagnostic & Abdominal Exam", expected: "Evaluates for complications such as intestinal bleeding or perforation" }
+        ],
+        firstLine: "Start appropriate antibiotic therapy such as Azithromycin PO (10–20 mg/kg/day for 5–7 days) or Ceftriaxone IV/IM (50–75 mg/kg/day for 7–14 days) depending on susceptibility and severity (Route: PO/IV/IM • Duration: 5–14 days).",
+        secondLine: "For multidrug-resistant or extensively drug-resistant (MDR/XDR) typhoid: treat per susceptibility/national protocol (e.g., meropenem or azithromycin combination if indicated) (Route: IV/PO • Duration: 7–14 days).",
+        surgical: "Urgent surgical review if severe abdominal pain, guarding/rebound tenderness, or signs of intestinal perforation/bleeding occur.",
+        nutrition: "Adequate hydration and soft, easily digestible, high-calorie, high-protein meals.",
+        nonPharm: "Monitor fever curve, abdominal signs, and hydration; promote safe water, sanitation, and handwashing."
+      },
+      {
+        section: "6.7", name: "ACUTE OTITIS MEDIA (AOM)", page: 254,
+        symptoms: ["Acute ear pain (otalgia) or ear-tugging in infants, fever, irritability, and pus draining from ear for < 2 weeks if tympanic membrane perforated"],
+        investigations: [
+          { test: "Otoscopy & Mastoid Palpation", expected: "Red, bulging tympanic membrane (or acute perforation < 2 weeks) without tender mastoid swelling" }
+        ],
+        firstLine: "Oral Amoxicillin (40–90 mg/kg/day divided twice daily for 5 days) PLUS Paracetamol (10–15 mg/kg q6h) for pain and fever; dry discharging ear gently with clean cloth wick (Route: PO/Aural • Duration: 5 days).",
+        secondLine: "If symptoms persist > 48–72 hours, switch to Amoxicillin-Clavulanate or Cefuroxime PO for 5–7 days; if tender swelling behind ear (acute mastoiditis), admit for IV Ceftriaxone/Cloxacillin (Route: PO/IV • Duration: 5–10 days).",
+        surgical: "ENT referral/mastoidectomy if acute mastoiditis develops.",
+        nutrition: "Continue regular feeding and hydration.",
+        nonPharm: "Do NOT instill oil or home remedies into ear canal; keep ear dry and review in 5 days."
+      },
+      {
+        section: "6.7", name: "CHRONIC SUPPURATIVE OTITIS MEDIA (CSOM)", page: 255,
+        symptoms: ["Persistent pus draining from the ear for >= 2 weeks through a perforated tympanic membrane, usually painless unless acute exacerbation or mastoiditis occurs"],
+        investigations: [
+          { test: "Otoscopy & Mastoid Examination", expected: "Central/marginal tympanic membrane perforation with mucopurulent discharge >= 2 weeks; exclude mastoiditis" }
+        ],
+        firstLine: "Dry the ear by wicking 3–4 times daily with clean absorbent cloth/tissue rolled into a wick PLUS topical Ciprofloxacin ear drops (2–3 drops into affected ear twice daily after wicking) for 2 weeks (Route: Topical Aural • Duration: 2 weeks).",
+        secondLine: "If discharge persists despite 2 weeks of dry wicking + topical fluoroquinolone drops, evaluate for cholesteatoma, TB otitis, or HIV and refer to ENT (Route: ENT Referral • Duration: Follow-up).",
+        surgical: "ENT referral for persistent perforation, suspected cholesteatoma, or mastoiditis.",
+        nutrition: "Continue regular diet.",
+        nonPharm: "Teach caregiver proper dry-wicking technique; keep water out of ear during bathing/swimming."
+      },
+      {
+        section: "6.8", name: "URINARY TRACT INFECTION (UTI)", page: 257,
+        symptoms: ["Fever without obvious source (especially in infants/young children), dysuria/painful urination, frequency, urgency, or flank/abdominal pain", "Poor feeding, vomiting, or irritability in infants"],
+        investigations: [
+          { test: "Urinalysis (Dipstick / Microscopy) & Urine Culture", expected: "Positive leukocyte esterase/nitrites, pyuria, or bacteriuria; culture confirms uropathogen and sensitivities" },
+          { test: "Renal/Bladder Ultrasound (in febrile UTI / recurrent UTI)", expected: "Evaluates for hydronephrosis, renal scarring, or anatomical tract anomalies" }
+        ],
+        firstLine: "Oral antibiotics for uncomplicated UTI (e.g., Cefixime, Amoxicillin-Clavulanate, or Cotrimoxazole/Nitrofurantoin per local susceptibility for 5–7 days); if febrile/pyelonephritis or unable to tolerate PO: IV Ceftriaxone or Gentamicin (Route: PO/IV • Duration: 5–10 days).",
+        secondLine: "Tailor therapy to urine culture/sensitivity if fever persists > 48 hours or poor clinical response (Route: PO/IV • Duration: 7–14 days).",
+        surgical: "Urology/pediatric surgery evaluation if urinary obstruction, vesicoureteral reflux, or congenital anomaly is identified.",
+        nutrition: "Encourage good oral fluid intake and regular feeding.",
+        nonPharm: "Monitor fever and urine output; complete full course and arrange follow-up/imaging as indicated."
+      },
+      {
+        section: "6.9", name: "RELAPSING FEVER (LOUSE-BORNE / TICK-BORNE)", page: 259,
+        symptoms: ["Sudden high fever often resolving after several days and relapsing after an afebrile interval", "Severe headache, myalgia/arthralgia, chills, hepatosplenomegaly, or body lice infestation"],
+        investigations: [
+          { test: "Giemsa Blood Smear (Thick & Thin during febrile episode)", expected: "Spiral spirochetes (Borrelia recurrentis) visible between blood cells on stained smear" },
+          { test: "CBC & Blood Glucose / Bleeding Screen", expected: "Thrombocytopenia, anemia, or mild jaundice; monitor for Jarisch-Herxheimer reaction after treatment" }
+        ],
+        firstLine: "Single dose of Doxycycline PO (if age/guidance permits) or Tetracycline/Erythromycin PO (e.g., Erythromycin 500 mg or weight-based course; single-dose regimen per national protocol) with close observation (Route: PO • Duration: Single dose or short course).",
+        secondLine: "If unable to take PO or severe illness: IV Penicillin G or Ceftriaxone, while watching closely for Jarisch-Herxheimer reaction (rigors, high fever, hypotension) (Route: IV • Duration: Per protocol).",
+        surgical: "Not applicable unless splenic rupture/bleeding complication occurs.",
+        nutrition: "Adequate hydration and nutrition; correct hypoglycemia if present.",
+        nonPharm: "Delousing/hygiene measures (wash clothes/bedding in hot water) to prevent recurrence; observe closely for 4–6 hours after first dose for Jarisch-Herxheimer reaction."
+      },
+      {
+        section: "6.10", name: "ACUTE TONSILLOPHARYNGITIS", page: 260,
+        symptoms: ["Sore throat, pain on swallowing (odynophagia), and fever", "Red or enlarged tonsils with or without exudate, tender anterior cervical lymph nodes; viral if cough/coryza/hoarseness present"],
+        investigations: [
+          { test: "Throat Inspection & Strep Throat Test / Culture (if available)", expected: "Exudative tonsillitis/pharyngitis without viral URI signs suggests Group A Streptococcus (GAS)" }
+        ],
+        firstLine: "Symptomatic relief (Paracetamol/Ibuprofen for pain/fever, warm fluids); if bacterial/GAS pharyngitis likely: Benzathine Penicillin G IM single dose or Penicillin V / Amoxicillin PO for 10 days (Route: IM/PO • Duration: Single dose IM or 10d PO).",
+        secondLine: "If penicillin allergic: Azithromycin or Erythromycin PO for 5–10 days (Route: PO • Duration: 5–10 days).",
+        surgical: "ENT referral if peritonsillar abscess ('hot potato' voice/trismus/uvular deviation) or recurrent severe tonsillitis occurs.",
+        nutrition: "Offer soft, cool or soothing foods and plenty of fluids despite painful swallowing.",
+        nonPharm: "Complete full antibiotic course if prescribed to prevent acute rheumatic fever."
+      },
+      {
+        section: "6.11", name: "PRIMARY HERPETIC GINGIVOSTOMATITIS", page: 261,
+        symptoms: ["Painful vesicles/ulcers on gums, tongue, lips, and buccal mucosa with swollen, easily bleeding gums", "Fever, drooling, halitosis, tender cervical lymphadenopathy, and refusal to eat or drink"],
+        investigations: [
+          { test: "Clinical Oral Examination & Hydration Assessment", expected: "Characteristic painful shallow mouth ulcers and gingivitis; check skin pinch, mucous membranes, and urine output" }
+        ],
+        firstLine: "Analgesia/antipyretics (Paracetamol) before meals + oral fluids/ORS to prevent dehydration + topical soothing/hygiene care (avoid irritating acidic/salty foods) (Route: PO • Duration: 5–7 days until healing).",
+        secondLine: "Oral Acyclovir (e.g., 15 mg/kg 5 times daily for 5–7 days) if started early (< 72h) in severe/immunocompromised cases; IV fluids if dehydrated and refusing oral intake (Route: PO/IV • Duration: 5–7 days).",
+        surgical: "Not applicable.",
+        nutrition: "Give cool, soft, non-acidic fluids and foods (milk, yogurt, porridge, smoothies) after pain relief; avoid citrus or salty foods.",
+        nonPharm: "Gentle oral hygiene; prevent spread of HSV by avoiding sharing utensils/cups or kissing infants."
+      },
+      {
+        section: "6.12", name: "SEPTIC ARTHRITIS", page: 262,
+        symptoms: ["Acute fever, severe joint pain, swelling, warmth, erythema, and marked restriction of passive/active movement of a single joint (knee, hip, shoulder, ankle)", "Refusal to bear weight or move limb ('pseudoparalysis')"],
+        investigations: [
+          { test: "Diagnostic Joint Aspiration (Synovial Fluid Cell Count, Gram Stain & Culture) & Blood Culture", expected: "Turbid/purulent synovial fluid with WBC > 50,000/mm3 (> 75% neutrophils) and positive Gram stain/culture" },
+          { test: "Joint Ultrasound & Plain X-Ray", expected: "Ultrasound confirms joint effusion; X-ray shows widened joint space/soft-tissue swelling" }
+        ],
+        firstLine: "Urgent hospitalization + joint drainage + empirical IV antibiotics: Cloxacillin (50 mg/kg IV q6h) PLUS Ceftriaxone (50–80 mg/kg IV once daily) or Gentamicin for at least 2–3 weeks total (IV until afebrile/improving, then PO) (Route: IV then PO • Duration: 2–3+ weeks).",
+        secondLine: "Adjust antibiotics per synovial/blood culture; substitute Vancomycin if MRSA is suspected (Route: IV then PO • Duration: 3 weeks).",
+        surgical: "Urgent surgical arthrotomy/washout (mandatory for hip and shoulder septic arthritis) or repeated needle aspiration.",
+        nutrition: "High-protein, high-calorie diet and adequate hydration.",
+        nonPharm: "Immobilize/splint joint in functional position during acute pain, followed by gentle physiotherapy once inflammation resolves."
+      },
+      {
+        section: "6.12", name: "ACUTE OSTEOMYELITIS", page: 263,
+        symptoms: ["Fever, localized exquisite bone tenderness (usually metaphysis of femur/tibia/humerus), overlying warmth/swelling, and refusal to use limb"],
+        investigations: [
+          { test: "Blood Culture, CBC, ESR/CRP & Plain X-Ray / Bone Ultrasound", expected: "Elevated WBC/ESR/CRP; early X-ray shows deep soft-tissue swelling (periosteal reaction and lytic bone lesions appear at 10–14 days)" }
+        ],
+        firstLine: "Hospitalize + IV Cloxacillin (50 mg/kg IV q6h) [plus Ceftriaxone in young children/sickle cell] for at least 1–2 weeks IV until afebrile and local signs improve, followed by oral Cloxacillin to complete 4–6 weeks total (Route: IV then PO • Duration: 4–6 weeks).",
+        secondLine: "Adjust antibiotics per culture/sensitivity; use Vancomycin/Clindamycin if MRSA suspected (Route: IV then PO • Duration: 4–6 weeks).",
+        surgical: "Urgent surgical incision and bone drilling/drainage if subperiosteal pus or abscess is present or no improvement after 48–72h of IV antibiotics.",
+        nutrition: "High-protein, high-calorie diet and adequate hydration.",
+        nonPharm: "Splint affected limb for pain relief and pathological fracture prevention during acute phase."
+      },
+      {
+        section: "6.13", name: "RHEUMATIC FEVER (ACUTE RHEUMATIC FEVER)", page: 264,
+        symptoms: ["Follows Group A Streptococcal pharyngitis (typically 2–3 weeks earlier)", "Jones criteria features: migratory polyarthritis, carditis (murmur/tachycardia/cardiomegaly/heart failure), Sydenham chorea, erythema marginatum, or subcutaneous nodules + fever/elevated ESR/CRP"],
+        investigations: [
+          { test: "ECG, Chest X-Ray & Echocardiography", expected: "PR prolongation on ECG; cardiomegaly/congestion on CXR; valvular regurgitation (mitral/aortic) or carditis on echo" },
+          { test: "Throat Culture / ASO Titer & ESR / CRP / CBC", expected: "Evidence of recent GAS infection and elevated acute-phase reactants" }
+        ],
+        firstLine: "Eradicate GAS: Benzathine Penicillin G IM single dose (or Penicillin V PO x 10 days) + anti-inflammatory therapy (Aspirin for arthritis; Prednisolone for carditis/heart failure) (Route: IM/PO • Duration: Acute treatment + secondary prophylaxis).",
+        secondLine: "Secondary prophylaxis to prevent recurrent ARF/rheumatic heart disease: Benzathine Penicillin G IM every 3–4 weeks (duration based on presence/severity of carditis) + heart failure therapy if carditic (Route: IM • Duration: Long-term prophylaxis).",
+        surgical: "Cardiology/cardiac surgery referral if severe chronic valvular heart disease develops.",
+        nutrition: "Balanced diet; restrict salt/fluids if heart failure is present.",
+        nonPharm: "Bed rest/restricted activity during acute carditis/arthritis; strict adherence to secondary penicillin prophylaxis."
+      },
+      {
+        section: "6.14", name: "DENGUE (DENGUE FEVER & SEVERE DENGUE)", page: 268,
+        symptoms: ["Acute high fever (2–7 days) with severe headache, retro-orbital pain, myalgia/arthralgia, rash, or positive tourniquet test", "Warning signs / severe dengue: severe abdominal pain, persistent vomiting, mucosal bleeding, hepatomegaly, lethargy/restlessness, plasma leakage/shock, or severe organ impairment"],
+        investigations: [
+          { test: "CBC (Serial Hematocrit / PCV & Platelets) & Dengue NS1 / IgM / IgG", expected: "Rising hematocrit (>= 20% rise indicates plasma leakage) with falling platelets and leukopenia" },
+          { test: "Blood Glucose, Electrolytes, LFTs & Ultrasound/CXR (if severe)", expected: "Detects pleural effusion, ascites, transaminitis, or shock" }
+        ],
+        firstLine: "Group A (no warning signs, tolerating fluids): oral fluids, Paracetamol for fever/pain, daily CBC/warning sign review. Group B (warning signs): IV isotonic crystalloids starting at 5–7 mL/kg/h, tapering to 3–5 then 2–3 mL/kg/h as hematocrit improves. Group C (shock): isotonic crystalloid 10–20 mL/kg over 1 hour (Route: PO/IV • Duration: Critical 24–48h window).",
+        secondLine: "If shock persists with rising hematocrit: repeat bolus 10–20 mL/kg/h; if shock persists with falling hematocrit: suspect significant bleeding and transfuse fresh whole blood/PRBCs (Route: IV • Duration: Until stabilized).",
+        surgical: "Avoid IM injections and invasive procedures during thrombocytopenia/bleeding risk; surgical consult only for uncontrolled internal hemorrhage.",
+        nutrition: "Encourage oral rehydration fluids, juices, soup, and light meals when tolerating orally; avoid red/brown liquids that mimic blood in vomitus.",
+        nonPharm: "Avoid NSAIDs (Ibuprofen) and Aspirin due to bleeding risk; monitor hematocrit, BP, pulse pressure, and urine output closely during defervescence/critical phase."
+      },
+      {
+        section: "6.15", name: "TYPHUS (EPIDEMIC LOUSE-BORNE & ENDEMIC FLEA-BORNE)", page: 272,
+        symptoms: ["Acute high fever, severe headache, generalized myalgia, macular/maculopapular rash (sparing face, palms, soles), conjunctival suffusion, and body louse or flea exposure"],
+        investigations: [
+          { test: "Clinical Diagnosis, Blood Smear (to exclude Malaria/Relapsing Fever) & Weil-Felix / Serology", expected: "Excludes malaria and Borrelia; supports Rickettsia prowazekii / R. typhi infection" }
+        ],
+        firstLine: "Doxycycline PO (2.2 mg/kg twice daily [max 100 mg/dose] or single dose per outbreak protocol) for 5–7 days (or until afebrile for 48 hours) (Route: PO • Duration: 5–7 days).",
+        secondLine: "Chloramphenicol PO/IV (12.5–25 mg/kg q6h for 5–7 days) if unable to take PO or severe illness (Route: IV/PO • Duration: 5–7 days).",
+        surgical: "Not applicable.",
+        nutrition: "Adequate oral/IV hydration and balanced diet.",
+        nonPharm: "Delouse patient and contacts (wash clothes/bedding in hot water/insecticide) in epidemic louse-borne typhus."
+      },
+      {
+        section: "6.16", name: "VISCERAL LEISHMANIASIS (KALA-AZAR)", page: 273,
+        symptoms: ["Prolonged fever (> 2 weeks), marked splenomegaly, hepatomegaly, progressive weight loss/wasting, pallor/anemia, and residence/travel in endemic lowland areas"],
+        investigations: [
+          { test: "rK39 Rapid Diagnostic Test, DAT Serology & Splenic/Bone Marrow/Lymph Node Aspirate", expected: "Positive rK39/DAT or visualization of Leishmania donovani amastigotes (LD bodies)" },
+          { test: "CBC (Pancytopenia), LFTs, RFTs & HIV Test", expected: "Anemia, leukopenia, and thrombocytopenia; screens for HIV co-infection" }
+        ],
+        firstLine: "Sodium Stibogluconate (SSG) 20 mg Sb5+/kg/day IM/IV PLUS Paromomycin 15 mg/kg/day IM for 17 days (first-line East Africa combination) OR SSG alone 20 mg/kg/day IM/IV for 30 days (Route: IM/IV • Duration: 17 or 30 days).",
+        secondLine: "Liposomal Amphotericin B (AmBisome, e.g., 3–5 mg/kg/day IV for 6–10 days up to total 30 mg/kg) for severe illness, young infants, toxicity, relapse, or HIV co-infection (Route: IV • Duration: 6–10 days).",
+        surgical: "Not applicable (avoid splenic puncture if severe thrombocytopenia/coagulopathy).",
+        nutrition: "High-calorie nutritional rehabilitation (many patients have concurrent SAM) and iron/folate support.",
+        nonPharm: "Monitor ECG, liver/renal function, and spleen size during treatment; promote bed nets and sandfly control."
+      },
+      {
+        section: "7.1-7.8", name: "SEVERE ACUTE MALNUTRITION (SAM IN CHILDREN 6–59 MO)", page: 276,
+        symptoms: ["Weight-for-height/length Z-score < -3 SD, or MUAC < 11.5 cm, or bilateral pitting edema (+, ++, +++)", "Medical complications / inpatient criteria: edema +++, poor appetite (fails RUTF appetite test), or any medical complication (hypothermia, hypoglycemia, severe dehydration, severe pneumonia/anemia, lethargy/convulsions)"],
+        investigations: [
+          { test: "Anthropometry (Weight, Height/Length, MUAC, Bilateral Pitting Edema Check) & Appetite Test", expected: "Confirms SAM severity and determines inpatient vs outpatient (OTP) management" },
+          { test: "Blood Glucose, Hemoglobin, Malaria Smear, HIV Test & CXR/Urinalysis (as indicated)", expected: "Detects hypoglycemia (< 3 mmol/L), severe anemia, infection, or HIV status" }
+        ],
+        firstLine: "Stabilization phase (inpatient): treat/prevent hypoglycemia (50 mL 10% glucose/sucrose PO/NG or 5 mL/kg 10% glucose IV), hypothermia, and electrolyte imbalance + starter F-75 formula (130 mL/kg/day divided q2–3h) + routine Amoxicillin PO for 5 days (Route: PO/NG/IV • Duration: Stabilization phase ~2–7 days).",
+        secondLine: "Transition & Rehabilitation phase: once appetite returns and edema/complications improve, transition to RUTF (or F-100) over 2–3 days, then RUTF (150–200 kcal/kg/day) for catch-up growth; give Folic acid (5 mg day 1 then 1 mg/day), Vitamin A (if indicated/no recent dose), and Iron only after stabilization/rehabilitation per protocol (Route: PO • Duration: Until discharge criteria met).",
+        surgical: "Evaluate/refer if underlying surgical condition or severe skin breakdown/sepsis complication requires intervention.",
+        nutrition: "Strict adherence to F-75 in stabilization (no high protein/sodium/iron initially), gradual transition to RUTF/F-100, continue breastfeeding before RUTF/F-75.",
+        nonPharm: "Keep warm (cover head/body, avoid drafts), prevent nosocomial infection, monitor daily weight and edema, and provide psychosocial stimulation and caregiver education."
+      },
+      {
+        section: "7.4", name: "DEHYDRATION IN SEVERE ACUTE MALNUTRITION (ReSoMal PROTOCOL)", page: 288,
+        symptoms: ["History of watery diarrhea/vomiting in a child with SAM (Note: sunken eyes and slow skin pinch can be unreliable in marasmus/kwashiorkor)"],
+        investigations: [
+          { test: "Frequent Vital Signs (Pulse, RR, Urine Output) & Blood Glucose", expected: "Monitors hydration response without precipitating heart failure/fluid overload" }
+        ],
+        firstLine: "Do NOT use standard ORS (except in profuse cholera) or routine IV fluids unless in shock; give ReSoMal (Rehydration Solution for Malnutrition) 5 mL/kg every 30 min for first 2 hours, then 5–10 mL/kg/h alternating with F-75 for up to 10 hours PO/NG (Route: PO/NG • Duration: Up to 12 hours).",
+        secondLine: "Stop ReSoMal immediately if signs of overhydration/heart failure develop (RR rises >= 5/min, pulse rises >= 15/min, increasing edema, or engorged jugular veins) (Route: Monitored • Duration: Immediate stop).",
+        surgical: "Not applicable.",
+        nutrition: "Alternate ReSoMal with starter F-75 formula every hour after the first 2 hours.",
+        nonPharm: "Monitor pulse, respiratory rate, liver size, and urine output every 30 min for 2h, then hourly."
+      },
+      {
+        section: "7.9", name: "SEVERE ACUTE MALNUTRITION IN INFANTS < 6 MONTHS", page: 308,
+        symptoms: ["Infant < 6 months with Weight-for-Length Z-score < -3 SD, bilateral pitting edema, visible severe wasting, or inability to suckle/gain weight"],
+        investigations: [
+          { test: "Breastfeeding Assessment, Anthropometry & Blood Glucose / Infection Screen", expected: "Evaluates maternal milk supply/latch and rules out underlying infection or hypoglycemia" }
+        ],
+        firstLine: "Admit mother and infant together + re-establish exclusive breastfeeding using Supplementary Suckling Technique (SST) with diluted F-100 (or F-75 if edematous) at 130 mL/kg/day + routine antibiotics (Ampicillin + Gentamicin or Amoxicillin) + Folic acid 2.5 mg single dose (Route: PO/SST • Duration: Until gaining weight on breast milk alone).",
+        secondLine: "If infant has no mother/breastfeeding impossible: feed diluted F-100 (130–200 mL/kg/day) by cup/NG tube until 6 months of age (Route: PO/NG • Duration: Until 6 mo).",
+        surgical: "Evaluate for cleft lip/palate or surgical GI causes of failure to thrive if present.",
+        nutrition: "Gradually reduce supplementary F-100 by half once infant gains >= 20 g/day for 2 consecutive days, then stop supplement and observe weight gain on breast milk alone for 3 days before discharge.",
+        nonPharm: "Support and counsel mother nutritionally and emotionally; keep infant warm (KMC)."
+      },
+      {
+        section: "7.10", name: "VITAMIN A DEFICIENCY (XEROPHTHALMIA)", page: 314,
+        symptoms: ["Night blindness, conjunctival xerosis (dryness), Bitot's spots (foamy white patches on conjunctiva), corneal xerosis/ulceration, or keratomalacia (corneal softening/melting)"],
+        investigations: [
+          { test: "Careful Eye & Corneal Inspection (Avoid Pressure on Globe)", expected: "Detects Bitot's spots, corneal haziness, ulceration, or impending perforation" }
+        ],
+        firstLine: "Give 3 doses of oral Vitamin A on Days 1, 2, and 14 (50,000 IU if < 6 mo; 100,000 IU if 6–11 mo; 200,000 IU if >= 12 mo) (Route: PO • Duration: Days 1, 2, and 14).",
+        secondLine: "If corneal ulceration/clouding is present: apply Tetracycline 1% eye ointment 3 times daily + Atropine 1% eye drops (1 drop 3x/day) to relieve ciliary spasm + protective eye pad (Route: Topical Ophthalmic • Duration: Until healed).",
+        surgical: "Urgent ophthalmology referral for corneal ulceration or threatened perforation.",
+        nutrition: "Vitamin A-rich foods (dark green leafy vegetables, yellow/orange fruits, liver, eggs, breast milk).",
+        nonPharm: "Handle eye extremely gently during exam/cleaning so ulcerated cornea does not rupture."
+      },
+      {
+        section: "8.1-8.8", name: "PEDIATRIC HIV / AIDS, ART & PMTCT CARE", page: 318,
+        symptoms: ["Suspected/confirmed HIV with recurrent/persistent infections, failure to thrive/weight loss, persistent generalized lymphadenopathy, parotid enlargement, oral candidiasis, or herpes zoster", "Advanced/opportunistic presentations: PCP pneumonia, esophageal candidiasis, cryptococcal meningitis, severe wasting, or PMTCT exposure in infant"],
+        investigations: [
+          { test: "HIV DNA PCR (for infants < 18 mo) or HIV Antibody / Rapid Test (>= 18 mo)", expected: "Confirms vertical/pediatric HIV infection; repeat PCR at specified PMTCT intervals and after breastfeeding cessation" },
+          { test: "CD4 Count / %, Viral Load, CBC, LFT/RFT & TB Screening (Xpert/CXR)", expected: "Establishes baseline immunological/virological status, drug safety (anemia/renal/hepatic), and rules out active TB before ART" }
+        ],
+        firstLine: "Start Cotrimoxazole Preventive Therapy (CPT) for HIV-exposed/infected children per guideline + initiate preferred pediatric Antiretroviral Therapy (ART) per national pediatric HIV guideline once eligible/stabilized (Route: PO • Duration: Lifelong ART; CPT per age/CD4/virologic criteria).",
+        secondLine: "If treatment failure or toxicity occurs on first-line ART: assess adherence/drug interactions/TB, perform viral load/resistance guidance, and switch to recommended second-line ART regimen (Route: PO • Duration: Ongoing).",
+        surgical: "Surgical/ENT/ophthalmology consult as needed for complications (e.g., severe abscess, chronic suppurative otitis, CMV retinitis).",
+        nutrition: "Growth monitoring, high-energy/high-protein diet, micronutrient support, and safe infant feeding counseling (exclusive breastfeeding for first 6 months with maternal ART/infant prophylaxis per PMTCT guidelines).",
+        nonPharm: "Adherence counseling, caregiver disclosure/psychosocial support, routine immunization review, palliative/pain/symptom control when needed, and regular clinical/lab follow-up."
+      },
+      {
+        section: "8.5", name: "PNEUMOCYSTIS JIROVECII PNEUMONIA (PCP)", page: 335,
+        symptoms: ["HIV-exposed or HIV-infected infant (typically 2–6 months old) with severe tachypnea, marked chest indrawing, profound hypoxemia (SpO2 < 90%), cyanosis, and dry cough with disproportionately few auscultatory crackles"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2), Chest X-Ray & HIV DNA PCR / Rapid Test", expected: "Severe hypoxemia; CXR shows bilateral diffuse interstitial/'ground-glass' infiltrates" }
+        ],
+        firstLine: "High-dose Cotrimoxazole (TMP 15–20 mg/kg/day + SMX 75–100 mg/kg/day divided q6–8h IV or PO) for 21 days PLUS Prednisolone 2 mg/kg/day PO for 7 days then tapered over 7 days (if hypoxic/PaO2 < 70 mmHg or SpO2 < 90%) + O2 (Route: IV/PO/Inhalation • Duration: 21 days).",
+        secondLine: "If severe sulfa allergy or treatment failure: IV Pentamidine (4 mg/kg once daily) or Clindamycin + Primaquine; continue secondary Cotrimoxazole prophylaxis after completing 21-day treatment (Route: IV/PO • Duration: 21d + ongoing prophylaxis).",
+        surgical: "Not applicable.",
+        nutrition: "NG tube feeding during severe tachypnea; initiate ART once acute PCP stabilizes.",
+        nonPharm: "Continuous oxygen therapy and respiratory monitoring."
+      },
+      {
+        section: "8.5", name: "ORAL & ESOPHAGEAL CANDIDIASIS (THRUSH)", page: 338,
+        symptoms: ["Oral thrush: creamy white plaques on tongue/buccal mucosa that leave red bleeding base when scraped", "Esophageal candidiasis: painful swallowing (odynophagia), drooling, refusal to feed, or retrosternal pain in HIV/immunocompromised child"],
+        investigations: [
+          { test: "Oral Inspection & HIV Screening (if recurrent/persistent)", expected: "Clinical diagnosis; persistent oral thrush beyond neonatal period or esophageal symptoms suggest HIV immunosuppression" }
+        ],
+        firstLine: "Oral candidiasis: Nystatin oral suspension (100,000 units [1 mL] 4 times daily after feeds for 7–14 days) or Miconazole oral gel. Esophageal candidiasis: Oral Fluconazole (6 mg/kg day 1, then 3–6 mg/kg once daily for 14–21 days) (Route: PO • Duration: 7–21 days).",
+        secondLine: "IV Fluconazole or Amphotericin B if unable to swallow orally or refractory to oral fluconazole (Route: IV • Duration: 14–21 days).",
+        surgical: "Not applicable.",
+        nutrition: "Encourage fluids and soft feeds; treat maternal nipple candidiasis simultaneously if breastfeeding.",
+        nonPharm: "Clean pacifiers/cups/spoons thoroughly and complete full antifungal course."
+      },
+      {
+        section: "8.5", name: "HERPES ZOSTER (SHINGLES) & LYMPHOID INTERSTITIAL PNEUMONITIS (LIP)", page: 340,
+        symptoms: ["Herpes Zoster: painful grouped vesicles on an erythematous base distributed unilaterally along a single dermatome (or ophthalmic branch)", "LIP: HIV-infected child > 1 year with chronic cough, digital clubbing, generalized lymphadenopathy, bilateral parotid enlargement, and mild/absent distress despite marked CXR changes"],
+        investigations: [
+          { test: "Clinical Exam (Zoster) & Chest X-Ray / TB Exclusion (LIP)", expected: "Dermatomal vesicles in zoster; diffuse reticulonodular infiltrates and hilar adenopathy in LIP after excluding pulmonary TB" }
+        ],
+        firstLine: "Herpes Zoster: Oral Acyclovir (20 mg/kg 4 times daily for 7 days; IV 10 mg/kg q8h if disseminated/ophthalmic) + analgesia + clean wound care. LIP: Initiate/optimize ART + oral Prednisolone (1–2 mg/kg/day for 2–4 weeks then tapered) ONLY if symptomatic hypoxia (SpO2 < 90%) after excluding TB (Route: PO/IV • Duration: 7d Acyclovir; tapered steroid if hypoxic LIP).",
+        secondLine: "Apply topical antibiotic/antiseptic if secondary bacterial skin infection occurs in zoster; give O2 if LIP causes hypoxemia (Route: Topical/Inhalation • Duration: Per response).",
+        surgical: "Ophthalmology review urgently if herpes zoster ophthalmicus (tip of nose/eye involvement) occurs.",
+        nutrition: "Maintain adequate hydration and nutrition.",
+        nonPharm: "Keep zoster lesions clean and dry; avoid contact with susceptible pregnant women/immunocompromised individuals until crusted."
+      },
+      {
+        section: "9.1", name: "PERIOPERATIVE CARE IN CHILDREN (PRE-, INTRA- & POST-OP)", page: 355,
+        symptoms: ["Surgical condition requiring preoperative stabilization, intraoperative anesthesia/monitoring, and postoperative recovery care", "Post-op danger signs: airway obstruction, hypoxia, shock/hemorrhage, uncontrolled pain, fever/wound infection, or urinary retention"],
+        investigations: [
+          { test: "Pre-op Blood Glucose, Hemoglobin / PCV & Crossmatch (as indicated)", expected: "Prevents hypoglycemia during fasting and corrects severe anemia/bleeding risk prior to surgery" },
+          { test: "Electrolytes, Renal Function & Pulse Oximetry / Vital Signs", expected: "Ensures safe fluid/electrolyte balance and continuous oxygenation/hemodynamic monitoring" }
+        ],
+        firstLine: "Correct dehydration, shock, hypoglycemia, and severe anemia preoperatively; maintain age-appropriate fasting (NPO) while giving IV maintenance/glucose fluids if prolonged; provide multimodal analgesia (Paracetamol/opioids/local blocks) postoperatively (Route: IV/PO • Duration: Perioperative).",
+        secondLine: "Manage postoperative complications promptly: give O2 and airway support for hypoxia, fluid bolus/blood for hemorrhage, antibiotics if indicated, and escalate to senior surgical/anesthesia team if unstable (Route: IV/Inhalation • Duration: Acute).",
+        surgical: "Perform timely indicated surgical procedure with strict asepsis, gentle tissue handling, hemostasis, and post-op wound/drain care.",
+        nutrition: "Avoid prolonged unnecessary fasting; resume clear fluids and feeds as soon as bowel function and consciousness/airway reflexes safely allow.",
+        nonPharm: "Keep child warm (prevent hypothermia), monitor vital signs/urine output/drains/pain scores, and mobilize safely as recovery permits."
+      },
+      {
+        section: "9.2", name: "CONGENITAL ANOMALIES: CLEFT LIP & CLEFT PALATE", page: 363,
+        symptoms: ["Visible fissure of upper lip and/or roof of mouth (hard/soft palate) at birth causing difficulty creating suction during breastfeeding and nasal regurgitation of milk"],
+        investigations: [
+          { test: "Complete Oral / Palate Exam & Screen for Associated Syndromes", expected: "Inspects hard and soft palate even if lip is intact; checks for feeding adequacy and weight gain" }
+        ],
+        firstLine: "Counsel and train mother on upright feeding technique using expressed breast milk given via cup, spoon, or specialized squeezable feeder (avoid choking/aspiration) + monitor weight gain regularly (Route: PO Feeding Support • Duration: Until surgical repair).",
+        secondLine: "Treat secondary otitis media or respiratory infections promptly if aspiration occurs (Route: PO • Duration: Per infection).",
+        surgical: "Refer for staged surgical repair: cleft lip typically repaired around 3–6 months of age; cleft palate around 9–18 months of age.",
+        nutrition: "Ensure adequate caloric intake with expressed breast milk and complementary foods so child reaches safe surgical weight.",
+        nonPharm: "Reassure parents and link with cleft surgical outreach/rehabilitation and speech therapy."
+      },
+      {
+        section: "9.2", name: "CONGENITAL ANOMALIES: ANORECTAL MALFORMATION & ESOPHAGEAL ATRESIA/TEF", page: 365,
+        symptoms: ["Anorectal malformation: absent or ectopic anal opening at birth, failure to pass meconium within 24h, progressive abdominal distension, and bilious vomiting", "Esophageal atresia / TEF: excessive frothy salivation/drooling from birth, choking/coughing/cyanosis with first feed, and inability to pass NG tube into stomach"],
+        investigations: [
+          { test: "Perineal Inspection / NG Tube Passage Test & Plain Babygram / Invertogram X-Ray", expected: "Coiled NG tube in upper esophageal pouch (esophageal atresia); absent bowel gas in distal rectum (high anorectal malformation)" },
+          { test: "Blood Glucose, Renal/Spinal Ultrasound & Echocardiogram", expected: "Checks for hypoglycemia and associated VACTERL anomalies (vertebral, cardiac, renal)" }
+        ],
+        firstLine: "Keep strictly NPO + insert NG tube for continuous pouch suction (esophageal atresia) or gastric decompression (anorectal malformation) + give IV dextrose-saline maintenance fluids + broad-spectrum IV antibiotics (Ampicillin + Gentamicin + Metronidazole) (Route: IV/NG • Duration: Pre-operative).",
+        secondLine: "Keep head elevated 30–45° in esophageal atresia/TEF to minimize reflux aspiration of gastric acid through fistula (Route: Positioning/IV • Duration: Pre-operative).",
+        surgical: "Urgent neonatal surgical referral for primary esophageal repair/gastrostomy or diverting colostomy/anorectoplasty.",
+        nutrition: "Strictly NPO with IV glucose-electrolyte fluids until surgical repair.",
+        nonPharm: "Keep newborn warm and monitor breathing/SpO2 continuously during transfer."
+      },
+      {
+        section: "9.2", name: "CONGENITAL ANOMALIES: OMPHALOCELE, GASTROSCHISIS & NEURAL TUBE DEFECTS", page: 367,
+        symptoms: ["Omphalocele / Gastroschisis: herniated abdominal viscera at umbilicus (covered by sac in omphalocele; uncovered free bowel loops to right of cord in gastroschisis)", "Neural tube defect (Spina bifida / Myelomeningocele / Encephalocele): midline cystic sac or exposed neural tissue over spine or skull, with or without lower-limb paralysis/hydrocephalus"],
+        investigations: [
+          { test: "Blood Glucose, Head Circumference & Cranial/Renal Ultrasound", expected: "Detects hypoglycemia, associated hydrocephalus, or chromosomal/cardiac anomalies" }
+        ],
+        firstLine: "Keep warm + cover exposed bowel or neural sac immediately with sterile warm normal saline-moistened gauze wrapped loosely with clean plastic/cling film (prevent drying and heat/fluid loss) + keep NPO with NG decompression (for abdominal wall defects) + IV dextrose-saline fluids + IV Ampicillin + Gentamicin (Route: IV/Topical • Duration: Until surgical closure).",
+        secondLine: "Give extra IV replacement fluids in gastroschisis due to massive evaporative fluid loss from exposed bowel (Route: IV • Duration: Pre-op).",
+        surgical: "Urgent pediatric surgical / neurosurgical closure (primary or staged silo closure for abdominal wall defects; early closure of myelomeningocele).",
+        nutrition: "Keep NPO/IV for abdominal wall defects; breastfeed carefully in prone/lateral position for uncomplicated neural tube defects if cleared.",
+        nonPharm: "Nurse baby prone or on side (never supine on neural sac); prevent hypothermia and latex/contamination exposure."
+      },
+      {
+        section: "9.3", name: "HEAD INJURY (TRAUMATIC BRAIN INJURY IN CHILDREN)", page: 370,
+        symptoms: ["History of head trauma (fall, RTA, assault) with loss of consciousness, persistent vomiting, severe headache, drowsiness/irritability, GCS/AVPU drop, unequal/dilated pupils, focal weakness, convulsions, or CSF/blood from ear/nose"],
+        investigations: [
+          { test: "Serial Neurological Exam (AVPU/GCS, Pupils, Motor), Blood Glucose & Skull X-Ray / Head CT (if available)", expected: "Detects deteriorating consciousness, raised ICP, skull fracture, or intracranial hematoma" }
+        ],
+        firstLine: "ABCDE with cervical spine immobilization + give O2 to keep SpO2 >= 95% + maintain normal blood pressure (avoid hypotension) + elevate head of bed 30° once shock excluded + treat convulsions (Diazepam/Phenytoin) and hypoglycemia (Route: IV/Inhalation • Duration: Acute neuro-observation).",
+        secondLine: "If signs of acute raised ICP/herniation (unequal/dilated pupils, bradycardia, hypertension, posturing): give Mannitol 0.5–1 g/kg IV over 20 min (or 3% hypertonic saline) and arrange urgent neurosurgical transfer (Route: IV • Duration: Acute).",
+        surgical: "Urgent neurosurgical intervention for epidural/subdural hematoma or depressed/compound skull fracture.",
+        nutrition: "Keep NPO initially until consciousness and airway reflexes are safe; give isotonic IV maintenance fluids (avoid hypotonic fluids).",
+        nonPharm: "Record GCS/AVPU, pupils, HR, RR, and BP every 15–30 minutes; screen for non-accidental injury/child abuse."
+      },
+      {
+        section: "9.3", name: "CHEST & ABDOMINAL TRAUMA IN CHILDREN", page: 374,
+        symptoms: ["Blunt or penetrating chest/abdominal injury (RTA, fall from height, kick) with dyspnea, chest wall bruising/flail segment, absent breath sounds, abdominal pain/guarding/distension, shoulder-tip pain, hematuria, or unexplained hemorrhagic shock"],
+        investigations: [
+          { test: "FAST Ultrasound / Abdominal Ultrasound, Chest X-Ray & Erect Abdominal X-Ray", expected: "Detects hemoperitoneum, free subdiaphragmatic air (hollow viscus rupture), pneumothorax/hemothorax, or rib fractures" },
+          { test: "Serial Hemoglobin / PCV, Blood Group/Crossmatch & Urinalysis", expected: "Tracks ongoing internal bleeding and microscopic/gross hematuria (renal injury)" }
+        ],
+        firstLine: "ABCDE + O2 + 2 large-bore IV lines + Ringer's Lactate/Normal Saline 20 mL/kg bolus for shock + keep NPO + NG tube decompression + urinary catheter (unless blood at urethral meatus) + analgesia (Route: IV/NG • Duration: Acute trauma resuscitation).",
+        secondLine: "Transfuse crossmatched whole blood/PRBCs (20 mL/kg) if hemodynamic instability persists after crystalloid boluses; give IV antibiotics + Metronidazole + tetanus prophylaxis if penetrating injury or bowel perforation suspected (Route: IV/IM • Duration: Acute).",
+        surgical: "Urgent laparotomy for peritonitis, free intraperitoneal air, penetrating abdominal wound, or ongoing hemorrhage unresponsive to transfusion; chest tube for hemothorax/pneumothorax.",
+        nutrition: "Strictly NPO until surgical evaluation and bowel injury are excluded.",
+        nonPharm: "Monitor vital signs, abdominal girth, serial Hb, and hourly urine output closely."
+      },
+      {
+        section: "9.3", name: "FRACTURES, DISLOCATIONS & ANIMAL BITES / RABIES PEP", page: 378,
+        symptoms: ["Fracture/Dislocation: limb pain, swelling, deformity, inability to use limb, crepitus, or open wound over bone (open fracture); check distal pulse, warmth, capillary refill, and sensation", "Animal Bite (Dog/Cat/Wild Mammal): laceration/puncture wound with risk of rabies and bacterial wound infection"],
+        investigations: [
+          { test: "Plain X-Ray (2 Views Including Joints Above & Below) & Neurovascular Exam", expected: "Confirms fracture/dislocation alignment and checks for compartment syndrome or vascular/nerve compromise" }
+        ],
+        firstLine: "Fracture: analgesia + splint limb immobilizing joints above and below + elevate limb; for open fracture: sterile saline irrigation, sterile dressing, IV Cloxacillin + Gentamicin, and tetanus toxoid. Animal bite: wash wound vigorously with soap and running water for 15 min + povidone-iodine + Rabies Vaccine (days 0, 3, 7, 14, 28 IM) + Rabies Immune Globulin (RIG 20 IU/kg human or 40 IU/kg equine infiltrated in/around wound for Category III bites) + Amoxicillin-Clavulanate (Route: IM/IV/PO • Duration: Per protocol).",
+        secondLine: "Urgent reduction/fasciotomy if neurovascular compromise or compartment syndrome (severe pain on passive stretch, pallor, paresthesia, pulselessness) occurs (Route: Surgical • Duration: Emergency).",
+        surgical: "Orthopedic reduction/casting/traction or surgical debridement and fixation for open/displaced fractures; do NOT suture fresh dog/cat bite wounds primarily unless facial/cosmetic after thorough irrigation and RIG.",
+        nutrition: "Adequate hydration and nutrition; keep NPO if general anesthesia is required for reduction.",
+        nonPharm: "Check distal circulation/sensation before and after splinting/casting; verify tetanus immunization status."
+      },
+      {
+        section: "9.4", name: "ACUTE ABDOMEN & APPENDICITIS IN CHILDREN", page: 381,
+        symptoms: ["Acute severe abdominal pain (migrating from periumbilical to right iliac fossa in appendicitis), anorexia, nausea/vomiting, low-grade fever, localized tenderness, guarding, and rebound tenderness"],
+        investigations: [
+          { test: "Abdominal Ultrasound, CBC & Urinalysis", expected: "Non-compressible enlarged appendix (> 6 mm) or free fluid on ultrasound; leukocytosis; urinalysis excludes UTI" }
+        ],
+        firstLine: "Keep strictly NPO + IV maintenance/rehydration fluids (Ringer's Lactate/Normal Saline with dextrose) + analgesia once surgical exam documented + pre-operative IV antibiotics (Ampicillin + Gentamicin + Metronidazole, or Ceftriaxone + Metronidazole) (Route: IV • Duration: Perioperative).",
+        secondLine: "Continue IV triple antibiotics for 5–7 days postoperatively if perforated appendix or generalized peritonitis is found (Route: IV • Duration: 5–7 days).",
+        surgical: "Urgent appendectomy (or laparotomy/drainage if perforated appendicitis with peritonitis).",
+        nutrition: "Strictly NPO preoperatively; resume oral fluids/feeds postoperatively once bowel sounds return.",
+        nonPharm: "Do NOT give laxatives or enemas in undiagnosed acute abdominal pain."
+      },
+      {
+        section: "9.5", name: "INTUSSUSCEPTION & BOWEL OBSTRUCTION IN CHILDREN", page: 385,
+        symptoms: ["Bowel obstruction: persistent bilious (green) vomiting, progressive abdominal distension, colicky abdominal pain, and obstipation (no stool/flatus)", "Intussusception (typically age 3–24 months): episodic severe inconsolable crying/drawing legs up, palpable sausage-shaped right upper abdominal mass, and late 'red currant jelly' bloody mucoid stools"],
+        investigations: [
+          { test: "Erect & Supine Abdominal X-Ray and Abdominal Ultrasound", expected: "Multiple air-fluid levels and dilated bowel loops; 'target/doughnut' or 'pseudokidney' sign on ultrasound in intussusception; free air if perforated" },
+          { test: "Serum Electrolytes, Blood Glucose, CBC & Blood Group/Crossmatch", expected: "Detects dehydration, hypokalemia, metabolic alkalosis/acidosis, or shock" }
+        ],
+        firstLine: "Keep strictly NPO + insert wide-bore NG tube for decompression + infuse IV isotonic fluids (20 mL/kg bolus if shocked, then deficit + maintenance RL/NS with K+ once voiding) + IV antibiotics (Ampicillin + Gentamicin + Metronidazole) (Route: IV/NG • Duration: Pre-op & perioperative).",
+        secondLine: "Ultrasound- or fluoroscopy-guided hydrostatic/pneumatic enema reduction for early (< 24–48h) uncomplicated intussusception ONLY where pediatric surgical backup is on-site and NO peritonitis/perforation/shock is present (Route: Procedural • Duration: Acute).",
+        surgical: "Urgent laparotomy for bowel strangulation/perforation, peritonitis, irreducible intussusception, or mechanical bowel obstruction.",
+        nutrition: "Strictly NPO with NG drainage until obstruction is relieved and bowel function returns.",
+        nonPharm: "Measure abdominal girth and NG aspirate volume every 4 hours; monitor urine output and electrolytes closely."
+      },
+      {
+        section: "9.6", name: "SURGICAL INFECTIONS (ABSCESS, CELLULITIS & NECROTIZING SOFT TISSUE)", page: 389,
+        symptoms: ["Localized tender swelling, erythema, warmth, fluctuance (pus collection), or fever", "Severe/necrotizing signs: rapidly spreading erythema, severe pain out of proportion, skin bullae/necrosis, crepitus, or systemic sepsis/shock"],
+        investigations: [
+          { test: "Clinical Exam / Ultrasound of Swelling & Pus/Blood Culture", expected: "Differentiates drainable abscess (fluctuance/fluid pocket) from cellulitis; identifies causative organisms (S. aureus, Streptococcus, anaerobes)" },
+          { test: "CBC, Blood Glucose & Electrolytes", expected: "Evaluates systemic infection severity and rules out diabetes/immunodeficiency or sepsis" }
+        ],
+        firstLine: "Start empirical IV/PO antibiotics covering Staphylococcus aureus and beta-hemolytic streptococci (e.g., Cloxacillin or Cefazolin IV/PO) + analgesia and antipyretics (Route: IV/PO • Duration: 5–10 days depending on severity).",
+        secondLine: "Broaden IV antibiotics (e.g., add Metronidazole and/or Ceftriaxone/Vancomycin) if deep/perineal/necrotizing infection, systemic toxicity, or poor initial response occurs (Route: IV • Duration: Per clinical response & culture).",
+        surgical: "Incision and drainage (I&D) for fluctuant abscess; urgent wide surgical debridement if necrotizing fasciitis/gangrene is suspected.",
+        nutrition: "Adequate hydration and high-protein, high-calorie diet to support wound healing and immune response.",
+        nonPharm: "Elevate affected limb, apply warm compresses for superficial inflammation as appropriate, and perform clean dressing changes after drainage."
+      },
+      {
+        section: "10.1-10.2 & 10.8", name: "NUTRITIONAL MANAGEMENT, BREASTFEEDING & TOYS/PLAY THERAPY", page: 393,
+        symptoms: ["Poor weight gain/growth faltering, feeding difficulties, poor attachment/positioning, breast engorgement/mastitis, or hospitalized child needing developmental/emotional play support", "Risk of dehydration, hypoglycemia, or malnutrition in sick/low-birth-weight infants"],
+        investigations: [
+          { test: "Growth Monitoring (Weight-for-Age/Length, MUAC) & Observed Breastfeed Assessment", expected: "Identifies growth faltering or ineffective latch (chin touching breast, mouth wide open, lower lip turned out, slow deep sucks)" },
+          { test: "Blood Glucose & Hydration Check (if lethargic or poor intake)", expected: "Detects hypoglycemia or dehydration early" }
+        ],
+        firstLine: "Exclusive breastfeeding for first 6 months and continued breastfeeding with complementary foods from 6 months to 2+ years; correct latch/positioning + frequent feeds (8–12+/24h); safe/clean toys & play therapy during hospital stay (Route: PO/Play • Duration: Ongoing/Inpatient).",
+        secondLine: "For engorgement/mastitis: feed frequently from affected breast, warm compress before/cold after, express milk if needed, and give safe antibiotics (e.g., Cloxacillin/Dicloxacillin) + analgesics if mastitis/fever (Route: PO • Duration: 7–10 days if mastitis).",
+        surgical: "Surgical incision and drainage only if a localized breast abscess develops and fails conservative care.",
+        nutrition: "Express breast milk by hand/pump and feed by cup/spoon or NG tube if infant cannot attach/suckle directly; avoid unnecessary formula/bottles.",
+        nonPharm: "Provide age-appropriate safe toys and play therapy to reduce stress and support development; counsel caregiver and follow up within 2 days for feeding issues."
+      },
+      {
+        section: "10.3", name: "MAINTENANCE FLUID MANAGEMENT IN CHILDREN", page: 410,
+        symptoms: ["Hospitalized child unable to take oral fluids safely (e.g., coma, severe respiratory distress, preoperative NPO, persistent vomiting) requiring weight-based daily maintenance IV fluids"],
+        investigations: [
+          { test: "Body Weight, Daily Fluid Balance (Intake/Output) & Serum Electrolytes", expected: "Calculates Holliday-Segar maintenance volume (100 mL/kg for 1st 10 kg + 50 mL/kg for next 10 kg + 20 mL/kg for each kg > 20 kg per 24h)" }
+        ],
+        firstLine: "Give isotonic dextrose-containing maintenance fluid (e.g., Ringer's Lactate or 0.9% Normal Saline with 5% Dextrose, adding KCl 20 mmol/L once urine output confirmed) at calculated weight-based hourly rate (reduce to 2/3 maintenance in meningitis/encephalitis/SIADH risk) (Route: IV • Duration: Until oral/NG intake resumes).",
+        secondLine: "Avoid plain 5% dextrose without sodium (risk of fatal hyponatremic cerebral edema); adjust rate immediately if signs of dehydration or fluid overload appear (Route: IV • Duration: Monitored).",
+        surgical: "Not applicable.",
+        nutrition: "Transition back to oral/NG breast milk, ORS, or feeds as soon as safely tolerated.",
+        nonPharm: "Check IV site, infusion rate, urine output, and signs of fluid overload (puffy eyelids, tachypnea, hepatomegaly) every 2–4 hours."
+      },
+      {
+        section: "10.4", name: "MANAGEMENT OF FEVER IN CHILDREN", page: 411,
+        symptoms: ["Elevated body temperature (axillary >= 37.5°C; high fever >= 38.5–39°C) causing discomfort or distress during acute illness", "Danger signs: febrile convulsions, stiff neck, petechial rash, extreme lethargy/irritability, or fever in infant < 2 months"],
+        investigations: [
+          { test: "Temperature Measurement & Targeted Infectious Workup (Malaria RDT/Smear, Urinalysis, CXR, LP)", expected: "Identifies and treats underlying cause of fever rather than fever alone" }
+        ],
+        firstLine: "For high fever (>= 38.5–39°C) or discomfort: Paracetamol 10–15 mg/kg PO/rectal every 4–6 hours (max 4–5 doses/24h) PLUS treat underlying infection (Route: PO/Rectal • Duration: Symptomatic).",
+        secondLine: "Ibuprofen 5–10 mg/kg PO every 6–8 hours (only if age >= 6 months, well-hydrated, and NO dengue/bleeding/renal risk) (Route: PO • Duration: Short-term).",
+        surgical: "Evaluate for surgical source of fever (abscess, appendicitis, osteomyelitis) if indicated.",
+        nutrition: "Encourage extra oral fluids and continued breastfeeding/feeding to replace insensible losses.",
+        nonPharm: "Unbundle heavy clothing/blankets and keep room well-ventilated; do NOT use cold water or alcohol sponging (causes shivering and discomfort)."
+      },
+      {
+        section: "10.5", name: "PAIN CONTROL IN CHILDREN", page: 413,
+        symptoms: ["Acute or chronic pain from trauma, surgery, burns, procedures, infections, or serious illness", "Age-appropriate pain cues: crying, facial grimacing, restlessness, guarding/immobility, irritability, poor sleep/feeding, or older child self-report"],
+        investigations: [
+          { test: "Age-Appropriate Pain Assessment Scale (FLACC, Wong-Baker FACES, or Numeric Scale)", expected: "Establishes baseline pain severity and tracks response after analgesic intervention" },
+          { test: "Respiratory Rate, SpO2 & Sedation Score (especially if opioids used)", expected: "Monitors for respiratory depression or excessive sedation" }
+        ],
+        firstLine: "Mild pain: Paracetamol (10–15 mg/kg q4–6h) or Ibuprofen (5–10 mg/kg q6–8h if >= 6 mo & no contraindication); Moderate-to-severe pain: combine non-opioid with carefully titrated opioid (e.g., Morphine) + local/procedural analgesia (Route: PO/IV/Topical • Duration: Per pain duration).",
+        secondLine: "Escalate/titrate opioid dose or add adjuvant therapy (e.g., neuropathic/palliative agents) under close monitoring if severe pain persists, ensuring rescue/naloxone readiness if oversedation/respiratory depression occurs (Route: IV/PO • Duration: Monitored).",
+        surgical: "Local/regional anesthesia, nerve blocks, or surgical management of underlying painful pathology (e.g., fracture reduction, abscess drainage).",
+        nutrition: "Administer oral analgesics with food/milk if GI upset occurs; maintain hydration.",
+        nonPharm: "Use comforting measures: parent holding/skin-to-skin, breastfeeding/sucrose for infants during minor procedures, distraction, play, and gentle positioning."
+      },
+      {
+        section: "10.6", name: "MANAGEMENT OF ANAEMIA IN CHILDREN", page: 423,
+        symptoms: ["Palmar/conjunctival pallor, fatigue, tachycardia, dyspnea on exertion", "Severe anaemia: severe palmar pallor, Hb < 4–5 g/dL (PCV < 12–15%), or Hb 4–6 g/dL with respiratory distress, heart failure, shock, or severe malaria"],
+        investigations: [
+          { test: "Hemoglobin (Hb) / Packed Cell Volume (PCV) & Blood Smear (Malaria / Red Cell Morphology)", expected: "Quantifies anemia severity and identifies malaria, iron deficiency (microcytic hypochromic), or hemolysis" },
+          { test: "Blood Grouping & Crossmatch (if transfusion indicated)", expected: "Ensures ABO/Rh compatible packed RBCs or whole blood" }
+        ],
+        firstLine: "Mild-to-moderate iron-deficiency anaemia: oral Iron (elemental iron 3–6 mg/kg/day once or twice daily) for 3 months + deworming (Albendazole/Mebendazole if >= 1 yr). Severe anaemia with distress/heart failure/Hb < 4 g/dL: transfuse packed RBCs (10 mL/kg) or whole blood (20 mL/kg) over 3–4 hours (Route: PO/IV • Duration: 3 mo oral Iron; acute transfusion).",
+        secondLine: "In SAM or heart failure: transfuse slowly (10 mL/kg packed cells or whole blood over 3–4 hours) with Furosemide 1 mg/kg IV at start of transfusion if volume overload risk exists (Route: IV • Duration: 3–4 hours).",
+        surgical: "Surgical/trauma evaluation if acute hemorrhage is the cause.",
+        nutrition: "Iron-rich foods (meat, liver, beans, lentils, dark leafy greens) with vitamin C-rich foods; avoid tea/coffee around iron dosing.",
+        nonPharm: "Monitor temperature, pulse, RR, and signs of transfusion reaction/heart failure every 15–30 minutes during transfusion."
+      },
+      {
+        section: "10.7", name: "OXYGEN THERAPY IN CHILDREN", page: 427,
+        symptoms: ["Hypoxemia (SpO2 < 90%, or < 92–94% in specific conditions), central cyanosis, grunting, nasal flaring, severe lower chest wall indrawing, head nodding, or inability to feed due to respiratory distress"],
+        investigations: [
+          { test: "Pulse Oximetry (SpO2) Before & 15 Minutes After Starting Oxygen", expected: "Confirms SpO2 < 90% and verifies rise to target SpO2 >= 90% (90–95% in preterm neonates)" }
+        ],
+        firstLine: "Administer Oxygen via nasal prongs (standard flow: 0.5–1 L/min in infants < 2 mo; 1–2 L/min in infants/children, up to 4 L/min if needed) or nasopharyngeal catheter/face mask to maintain SpO2 >= 90% (Route: Inhalation • Duration: Until SpO2 >= 90% in room air for 15–30 min).",
+        secondLine: "Escalated oxygen delivery (head box, non-rebreather mask 6–10 L/min, bubble CPAP, or mechanical ventilation) for severe refractory hypoxemia (Route: Inhalation/CPAP • Duration: Acute).",
+        surgical: "Not applicable.",
+        nutrition: "Give NG feeds or IV maintenance fluids if severe tachypnea prevents safe oral feeding.",
+        nonPharm: "Keep nasal prongs clean and free of mucus; check oxygen source/flowmeter and SpO2 every 3–6 hours; wean off O2 gradually once clinically stable."
+      },
+      {
+        section: "11.1-11.2", name: "MONITORING THE CHILD'S PROGRESS & MONITORING CHART (INPATIENT)", page: 437,
+        symptoms: ["Admitted child requiring structured clinical tracking to detect early improvement or deterioration", "Warning signs on chart: worsening respiratory rate/chest indrawing or SpO2 < 90%, persistent/rising fever, new/worsening danger signs, poor oral intake/weight loss, or abnormal fluid balance"],
+        investigations: [
+          { test: "Structured Inpatient Monitoring Chart (Vitals, SpO2, Danger Signs, Intake/Output & Weight)", expected: "Tracks trends over time (HR, RR, temp, SpO2, level of consciousness, feeding/hydration, and daily/serial weight as indicated)" },
+          { test: "Targeted Repeat Labs / Imaging (Blood Glucose, Hb, Bilirubin, Electrolytes, CXR/LP)", expected: "Confirms response to therapy or identifies treatment failure, complication, or metabolic/infectious derangement" }
+        ],
+        firstLine: "Record baseline observations on the inpatient monitoring chart and perform scheduled checks (more frequent—e.g., q15–60 min/q2–4h—in unstable, hypoxic, convulsing, shock, or SAM/neonatal patients; q4–6h once stable) + continue prescribed first-line therapy (Route: Per diagnosis • Duration: Entire inpatient stay).",
+        secondLine: "If child fails to improve or deteriorates on monitoring chart: re-evaluate diagnosis and danger signs, check medication dosing/adherence/oxygen delivery, repeat key investigations, and escalate/switch therapy or call senior clinician (Route: Per diagnosis • Duration: Immediate review).",
+        surgical: "Urgent surgical re-evaluation if monitoring reveals acute abdomen, compartment/vascular compromise, worsening abscess/empyema, or postoperative complication.",
+        nutrition: "Document feeds taken, vomiting/diarrhea, breastfeeding/formula/RUTF/F-75/maintenance fluids, and weight trajectory on the chart.",
+        nonPharm: "Maintain clear, legible, timely chart entries at shift changes; review trends together with nursing and medical team so early warning signs are acted on immediately."
+      },
+      {
+        section: "12.1-12.8", name: "COUNSELING, DISCHARGE FROM HOSPITAL & FOLLOW-UP CARE", page: 441,
+        symptoms: ["Child recovering from inpatient illness being evaluated for safe readiness for discharge", "Discharge readiness requires clinical stability (no danger signs, afebrile/improving, SpO2 maintained in room air, tolerating fluids/feeds, treatment plan complete or safe home course arranged)"],
+        investigations: [
+          { test: "Pre-Discharge Clinical Check, Weight/MUAC & Immunization / Mother Health Review", expected: "Confirms clinical stability, nutritional status, catch-up vaccination needs, and maternal wellbeing" },
+          { test: "Pre-Discharge Diagnostic / Follow-Up Plan Check", expected: "Ensures any pending results, anemia/TB/HIV/malnutrition follow-up, or outpatient review dates are clearly scheduled" }
+        ],
+        firstLine: "Complete inpatient treatment or transition safely to prescribed home oral medicines (explaining dose, frequency, number of days, and how to give/measure accurately) + give missed routine immunizations / Vitamin A / deworming / iron as indicated (Route: PO • Duration: Per home regimen).",
+        secondLine: "Arrange timely outpatient follow-up (e.g., 2 days for pneumonia/diarrhea/ear/feeding recheck or 1–2 weeks per condition) and issue a clear discharge/referral note to the first-level health worker/health center (Route: Outpatient/Referral • Duration: Scheduled follow-up).",
+        surgical: "Provide clear postoperative/surgical wound care instructions, dressing/suture removal schedule, and red-flag signs requiring urgent return to hospital.",
+        nutrition: "Counsel caregiver on age-appropriate feeding (exclusive breastfeeding < 6 mo, continued breastfeeding + diverse complementary foods 6–24+ mo, extra fluids/meals after illness, or SAM/HIV feeding plan).",
+        nonPharm: "Teach caregiver home danger signs (fast/difficult breathing, inability to drink/breastfeed, becoming sicker/lethargic, fever returning, convulsions, bloody stool/poor urine), hygiene/ITN/safety practices, and check the mother's health."
       }
     ];
-
     const CURRENT_APP_VERSION = "1.0.2";
     const APP_OWNERSHIP = {
       appName: "Pediatrics Treatment Guideline",
@@ -268,22 +1576,18 @@
       clinicalDisclaimer: "ይህ መተግበሪያ ለፈጣን የክሊኒካል ማጣቀሻ እና ለትምህርት ድጋፍ የተዘጋጀ ነው። የሕክምና ውሳኔ እና የመድኃኒት መጠን (mg/kg dose) ከመስጠትዎ በፊት የታካሚውን ክብደት፣ ዕድሜ፣ ዕለታዊ ኦፊሴላዊ መመሪያ እና የቅርብ ጊዜ የሕክምና ማስረጃዎችን ያረጋግጡ።",
       copyrightNotice: "ይህ መተግበሪያ፣ አቀራረቡ እና የተዋቀረው የይዘት አደረጃጀት የ Workneh Zemenu Addis ንብረት ናቸው። ያለ ፈጣሪው ፈቃድ ሙሉውን ወይም ከፊሉን እንደ ራስ ንብረት መቅዳት፣ መሰረቅ ወይም ማሰራጨት የተከለከለ ነው።"
     };
-
     let deferredInstallPrompt = null;
-
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       const btn = document.getElementById("installAppBtn");
       if (btn) btn.classList.add("visible");
     });
-
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
       const btn = document.getElementById("installAppBtn");
       if (btn) btn.classList.remove("visible");
     });
-
     async function triggerPwaInstall() {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
@@ -292,7 +1596,6 @@
       const btn = document.getElementById("installAppBtn");
       if (btn) btn.classList.remove("visible");
     }
-
     function sanitizeUrl(url) {
       try {
         const parsed = new URL(String(url || ""), window.location.origin);
@@ -301,7 +1604,6 @@
         return "#";
       }
     }
-
     function renderOwnershipInfo() {
       const currentYear = new Date().getFullYear();
       const yearText = currentYear > APP_OWNERSHIP.startYear
@@ -326,7 +1628,6 @@
         </p>
       `;
     }
-
     function openAboutModal() {
       renderOwnershipInfo();
       const modal = document.getElementById("about-modal");
@@ -334,21 +1635,18 @@
         modal.style.display = "flex";
       }
     }
-
     function closeAboutModal() {
       const modal = document.getElementById("about-modal");
       if (modal) {
         modal.style.display = "none";
       }
     }
-
     document.addEventListener("click", (event) => {
       const modal = document.getElementById("about-modal");
       if (modal && event.target === modal) {
         closeAboutModal();
       }
     });
-
     function showUpdateBanner(version) {
       const banner = document.getElementById("updateBanner");
       const textEl = document.getElementById("updateBannerText");
@@ -356,15 +1654,12 @@
       textEl.textContent = `አዲስ የ Pediatrics Guideline ቨርዥን (${version}) ተገኝቷል።`;
       banner.classList.add("visible");
     }
-
     function dismissUpdateBanner() {
       document.getElementById("updateBanner")?.classList.remove("visible");
     }
-
     function applyGuidelineUpdate() {
       window.location.reload();
     }
-
     async function checkForGuidelineUpdate() {
       try {
         const response = await fetch("./version.json?t=" + Date.now(), {
@@ -377,16 +1672,13 @@
         }
       } catch (e) {}
     }
-
     const USAGE_KEY = "ped_stg_2016_cases_v2";
     let selectedKeys = new Set();
     let activeSuggest = { cc: -1, direct: -1 };
     let currentState = { age: "", weight: "", bp: "", spo2: "", cc: "", duration: "", directMode: false, diag: null };
-
     function getUsageCount() { try { return parseInt(localStorage.getItem(USAGE_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
     function incrementUsage() { const n = getUsageCount() + 1; try { localStorage.setItem(USAGE_KEY, String(n)); } catch (e) {} updateUsagePill(); }
     function updateUsagePill() { const el = document.getElementById("usagePill"); if (el) el.textContent = "Cases Completed: " + getUsageCount(); }
-
     function switchView(viewId, btn) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -394,13 +1686,11 @@
       if (btn) btn.classList.add("active");
       if (viewId === "indexView") renderIndexView();
     }
-
     function showStep(stepId) {
       document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
       document.getElementById(stepId).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -409,9 +1699,7 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
-
     function escapeRegExp(str) { return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
-
     function highlightPrefix(text, query) {
       const safe = escapeHtml(text);
       const q = (query || "").trim();
@@ -419,7 +1707,6 @@
       const re = new RegExp("(^|\\s|[(\\-/])(" + escapeRegExp(q) + ")", "ig");
       return safe.replace(re, "$1<mark>$2</mark>");
     }
-
     function scorePrefixMatch(name, query) {
       const q = (query || "").trim().toLowerCase();
       if (!q) return 999;
@@ -432,7 +1719,6 @@
       if (n.includes(q)) return 10;
       return -1;
     }
-
     function getPrefixMatches(query) {
       const q = (query || "").trim();
       if (!q) return [];
@@ -443,7 +1729,6 @@
         .slice(0, 12)
         .map(item => item.d);
     }
-
     function renderSuggestBox(inputId, boxId, mode) {
       const input = document.getElementById(inputId);
       const box = document.getElementById(boxId);
@@ -475,7 +1760,6 @@
         });
       });
     }
-
     function attachSuggestEvents(inputId, boxId, mode) {
       const input = document.getElementById(inputId);
       const box = document.getElementById(boxId);
@@ -492,7 +1776,6 @@
       });
       document.addEventListener("click", (e) => { if (!input.contains(e.target) && !box.contains(e.target)) box.classList.remove("open"); });
     }
-
     function findBestDiagnosis(query) {
       const q = (query || "").trim().toLowerCase();
       if (!q) return RAW_SPECIFIC_DIAGNOSES[0];
@@ -512,7 +1795,6 @@
       }
       return best || RAW_SPECIFIC_DIAGNOSES[0];
     }
-
     function readInputs() {
       currentState.age = document.getElementById("age").value.trim();
       currentState.weight = document.getElementById("weight").value.trim();
@@ -521,7 +1803,6 @@
       currentState.cc = document.getElementById("cc").value.trim();
       currentState.duration = document.getElementById("ccDuration").value.trim();
     }
-
     function formatPatientLine() {
       const parts = [];
       if (currentState.age) parts.push("Age: " + currentState.age);
@@ -530,7 +1811,6 @@
       if (currentState.spo2) parts.push("SpO2: " + currentState.spo2 + "%");
       return parts.length ? parts.join(" | ") : "Vitals/Demographics not specified";
     }
-
     function goStep2() {
       readInputs();
       const q = currentState.cc || document.getElementById("directDiagnosis").value.trim();
@@ -540,7 +1820,6 @@
       renderStep2();
       showStep("step2");
     }
-
     function renderStep2() {
       const d = currentState.diag;
       const sxHtml = (d.symptoms || []).map(s => '<div class="sx-pill">• ' + escapeHtml(s) + '</div>').join("");
@@ -548,9 +1827,7 @@
         '<div class="cc-tag"><strong>Patient:</strong> ' + escapeHtml(formatPatientLine()) + (currentState.duration ? ' | <strong>Duration:</strong> ' + escapeHtml(currentState.duration) : '') + '</div>' +
         '<div class="stg-sx-box"><div class="stg-sx-title">Pediatric Pocket Book Signs &amp; Symptoms — ' + escapeHtml(d.name) + ' (Sec ' + escapeHtml(d.section) + ', p.' + escapeHtml(d.page) + ')</div><div class="sx-pill-list">' + sxHtml + '</div></div>';
     }
-
     function goStep3() { renderStep3(); showStep("step3"); }
-
     function renderStep3() {
       const d = currentState.diag;
       const rows = (d.investigations || []).map(inv => '<tr><td><strong>' + escapeHtml(inv.test) + '</strong></td><td>' + escapeHtml(inv.expected) + '</td></tr>').join("");
@@ -559,9 +1836,7 @@
         '<h3>Specific Investigations &amp; Expected Findings</h3>' +
         '<table class="inv-table"><thead><tr><th>Investigation</th><th>Expected Finding</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
-
     function goStep4() { currentState.directMode = false; renderStep4(false); showStep("step4"); incrementUsage(); }
-
     function goDirectPage2() {
       readInputs();
       const q = document.getElementById("directDiagnosis").value.trim() || currentState.cc;
@@ -572,7 +1847,6 @@
       showStep("step4");
       incrementUsage();
     }
-
     function renderStep4(isDirect) {
       const d = currentState.diag;
       document.getElementById("step4Badge").textContent = isDirect ? "Direct 2-Page Shortcut • Treatment Summary" : "Page 4 • Specific Treatment Summary";
@@ -584,7 +1858,6 @@
         '<div class="teach-box"><strong>Nutrition &amp; Fluid Support:</strong> ' + escapeHtml(d.nutrition) + '</div>' +
         '<div class="teach-box"><strong>Monitoring &amp; Non-Pharmacological Care:</strong> ' + escapeHtml(d.nonPharm) + '</div>';
     }
-
     function copySummaryText() {
       const d = currentState.diag;
       if (!d) return;
@@ -603,9 +1876,7 @@
         document.getElementById("copyStatusMsg").textContent = "Copy ready";
       });
     }
-
     function diagKey(d) { return d.section + "::" + d.name; }
-
     function formatDiagText(d) {
       return [
         "[" + d.section + " | p." + d.page + "] " + d.name,
@@ -618,7 +1889,6 @@
         "Monitoring/Care: " + d.nonPharm
       ].join("\n");
     }
-
     function useDiagnosisInWorkflow(d) {
       currentState.diag = d;
       document.getElementById("cc").value = d.name;
@@ -627,7 +1897,6 @@
       renderStep2();
       showStep("step2");
     }
-
     function updateSelectionBar() {
       const bar = document.getElementById("selectionBar");
       const txt = document.getElementById("selectedCountText");
@@ -635,7 +1904,6 @@
       if (selectedKeys.size > 0) { txt.textContent = selectedKeys.size + " ተመርጠዋል"; bar.classList.add("visible"); }
       else bar.classList.remove("visible");
     }
-
     function renderIndexView() {
       const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
       const clearBtn = document.getElementById("clearSearchBtn");
@@ -678,7 +1946,6 @@
       main.appendChild(grid);
       updateSelectionBar();
     }
-
     document.getElementById("searchInput")?.addEventListener("input", renderIndexView);
     document.getElementById("clearSearchBtn")?.addEventListener("click", () => { document.getElementById("searchInput").value = ""; renderIndexView(); });
     document.getElementById("copySelectedBtn")?.addEventListener("click", () => {
@@ -694,12 +1961,10 @@
       }).catch(() => {});
     });
     document.getElementById("clearSelectionBtn")?.addEventListener("click", () => { selectedKeys.clear(); renderIndexView(); });
-
     attachSuggestEvents("cc", "ccSuggest", "cc");
     attachSuggestEvents("directDiagnosis", "directSuggest", "direct");
     updateUsagePill();
     renderOwnershipInfo();
-
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((err) => {
