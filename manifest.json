@@ -1,0 +1,25 @@
+{
+  "name": "Ethiopia Pediatric Pocket Book (2016) CDS",
+  "short_name": "Pediatric CDS",
+  "description": "Offline Clinical Decision Support for Ethiopia Pediatric Pocket Book (2016)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
